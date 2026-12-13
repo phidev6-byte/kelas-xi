@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090d1b">
+<title>Haekal City — M. Haekal Rukamana</title>
+<style>
+:root{
+  --bg:#090d1b;--panel:#11182b;--line:rgba(255,255,255,.14);
+  --text:#f7f8ff;--muted:#aab2c9;--pink:#ff70c6;--cyan:#70eaff;
+  --lime:#d8ff83;--violet:#9c86ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.topbar{position:fixed;z-index:30;left:50%;top:12px;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));height:56px;padding:0 17px;border:1px solid var(--line);border-radius:16px;background:rgba(9,13,27,.86);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:17px;letter-spacing:-.8px}.brand span{color:var(--pink)}
+.nav{display:flex;gap:22px;color:#d3d7e8;font-size:13px}.nav a:hover{color:var(--cyan)}
+.nav-cta,.button{border:1px solid var(--line);border-radius:10px;background:#ffffff0b;padding:9px 13px;font-size:12px;font-weight:750}
+.hero{position:relative;min-height:100svh;padding:120px 24px 70px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 14% 16%,#41235c 0,transparent 40%),radial-gradient(ellipse at 85% 70%,#123b4c 0,transparent 40%),#090d1b}
+.hero:before{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(transparent,#000 20%,transparent 95%)}
+.hero-inner{position:relative;z-index:1;width:min(1100px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.eyebrow,.section-kicker{font:600 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:2.2px;text-transform:uppercase;color:var(--lime)}
+.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 13px var(--lime);margin-right:8px}
+h1{font-size:clamp(52px,8.5vw,100px);line-height:.91;letter-spacing:-.075em;margin:22px 0;font-weight:900}
+.outline{color:transparent;-webkit-text-stroke:1.5px #fff}
+.hero-copy{max-width:560px;color:#c6cbda;font-size:16px;line-height:1.8}.hero-copy strong{color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;transition:transform .2s,border-color .2s}
+.button:hover{transform:translateY(-2px);border-color:#ffffff65}
+.button.primary{border:0;background:linear-gradient(110deg,var(--pink),#8067ff);box-shadow:0 10px 28px #ff70c633}
+.hero-art{height:350px;display:grid;place-items:center;position:relative;perspective:800px}
+.orbit{position:absolute;width:min(320px,72vw);aspect-ratio:1;border:1px solid #ffffff38;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:14%;border:1px solid #ffffff22;border-radius:50%}.orbit:after{inset:28%}
+.planet{width:150px;height:150px;border-radius:44% 56% 60% 40%;position:relative;background:radial-gradient(circle at 28% 25%,#ffe7f5,#ff70c6 34%,#8964ff 68%,#151b43);box-shadow:inset -22px -22px 35px #060916a8,0 0 65px #ff70c66b;animation:float 5s ease-in-out infinite}
+.planet:after{content:"";position:absolute;left:50%;top:55%;width:215px;height:42px;border:8px solid #9cefff;border-top-color:#fff;border-bottom-color:#8474ff;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 18px var(--cyan)}
+.float-tag{position:absolute;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#12182ce8;font-size:11px;animation:float 4s ease-in-out infinite}.tag-a{top:13%;right:1%}.tag-b{bottom:13%;left:0;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-11px)}}@keyframes orbit{to{transform:rotateX(68deg) rotateZ(335deg)}}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:9px ui-monospace,monospace;letter-spacing:2px;color:#b6bed0}.scroll-cue:after{content:"";display:block;width:1px;height:25px;margin:9px auto;background:linear-gradient(var(--pink),transparent)}
+section{padding:82px 22px}.wrap{width:min(1080px,100%);margin:auto}
+.section-kicker{color:var(--pink)}.section-title{font-size:clamp(35px,5vw,58px);line-height:1;letter-spacing:-.06em;margin:13px 0 27px;font-weight:900}
+.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#ffffff0e,#ffffff04);padding:24px;box-shadow:0 18px 55px #0003}
+.about-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px}
+.avatar{height:205px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#8064ff 58%,var(--cyan));font-size:82px;font-weight:900;text-shadow:0 8px 22px #32114b;position:relative;overflow:hidden}
+.avatar:after{content:"";position:absolute;width:150%;height:40%;border:1px solid #ffffff8a;border-radius:50%;transform:rotate(-30deg)}
+.details{display:grid;margin-top:14px}.detail{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff17;font-size:13px}.detail span{color:var(--muted)}.detail strong{text-align:right}
+.bio{color:#c4c9d8;line-height:1.85;font-size:14px}.bio strong{color:#fff}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.tag{font-size:10px;border:1px solid var(--line);padding:7px 9px;border-radius:8px;color:#d7dbee;background:#ffffff06}
+.game-intro{max-width:760px;color:var(--muted);font-size:14px;line-height:1.75;margin:-12px 0 22px}
+.game-shell{border:1px solid var(--line);border-radius:22px;background:#0b1020;overflow:hidden;box-shadow:0 25px 80px #0007}
+.game-head,.game-foot{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;padding:14px 17px;background:#121a2e}
+.game-head{border-bottom:1px solid #ffffff17}.game-name{font-weight:900;font-size:12px;letter-spacing:.7px}.game-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.stats{display:flex;gap:7px;flex-wrap:wrap}.stat{min-width:69px;padding:7px 9px;border:1px solid #ffffff17;border-radius:9px;background:#ffffff08}.stat small{display:block;color:#a2aac2;font:8px ui-monospace,monospace;letter-spacing:.6px}.stat b{display:block;margin-top:3px;color:var(--lime);font:600 14px ui-monospace,monospace}
+.stage{height:min(70vh,640px);min-height:430px;position:relative;background:#18243b}#world{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;top:12px;left:12px;padding:8px 10px;background:#080d1bd9;border:1px solid var(--line);border-radius:9px;font:9px ui-monospace,monospace;color:#e9edfa;pointer-events:none}
+.minimap{position:absolute;top:12px;right:12px;width:132px;padding:7px;background:#080d1be8;border:1px solid var(--line);border-radius:11px}.minimap small{display:block;font:8px ui-monospace,monospace;color:#c9d0e3;padding:1px 2px 6px}.minimap canvas{width:100%;display:block;border-radius:6px}
+.mission{position:absolute;bottom:12px;left:12px;padding:8px 10px;background:#080d1bd9;border:1px solid var(--line);border-radius:9px;font:9px ui-monospace,monospace;color:#dce2f1;pointer-events:none}.mission b{color:var(--lime)}
+.toast{position:absolute;top:17%;left:50%;transform:translate(-50%,-8px);opacity:0;background:var(--lime);color:#111629;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:900;transition:.2s;pointer-events:none;white-space:nowrap;z-index:8}.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#070b19ba;backdrop-filter:blur(5px)}.overlay.hidden{display:none}
+.modal{width:min(420px,100%);padding:25px;text-align:center;background:#11182cf7;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 20px 70px #0009}.modal-icon{font-size:38px}.modal h3{font-size:26px;margin:8px 0}.modal p{font-size:12px;line-height:1.7;color:#c4cada}.modal .button{margin-top:8px}
+.prompt{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:none;padding:9px 13px;background:#151d32ed;border:1px solid #ffffff35;border-radius:10px;font-size:11px;white-space:nowrap;z-index:5}.prompt.show{display:block}
+.info-card{position:absolute;right:14px;bottom:14px;width:min(300px,calc(100% - 28px));background:#11182cf5;border:1px solid #ffffff35;border-radius:15px;padding:15px;display:none;z-index:6;box-shadow:0 15px 40px #0008}.info-card.show{display:block}.info-card small{color:var(--pink);font:9px ui-monospace,monospace}.info-card h3{margin:7px 0;font-size:19px}.info-card p{font-size:12px;color:#c5cada;line-height:1.65}.close{float:right;background:#ffffff12;border:0;border-radius:8px;width:27px;height:27px}
+.game-foot{border-top:1px solid #ffffff17}.help{display:flex;gap:13px;flex-wrap:wrap;color:#b5bed1;font:9px ui-monospace,monospace}.help b{color:#fff}.game-buttons{display:flex;gap:6px;flex-wrap:wrap}.small{background:#ffffff0a;border:1px solid #ffffff20;border-radius:8px;padding:8px 9px;font-size:10px}.small:hover{background:#ffffff1b}
+.touch-controls{display:none;position:absolute;left:12px;right:12px;bottom:12px;justify-content:space-between;align-items:end;z-index:5;pointer-events:none}.pad{display:grid;grid-template-columns:40px 40px 40px;grid-template-rows:40px 40px;gap:4px;pointer-events:auto}.pad button,.pedals button{border:1px solid #ffffff50;background:#10182de8;border-radius:9px;font-size:13px;touch-action:none;user-select:none}.pad .up{grid-column:2;grid-row:1}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}.pedals{display:grid;grid-template-columns:repeat(2,52px);gap:5px;pointer-events:auto}.pedals button{font-size:9px;font-weight:800}.pedals .boost{grid-column:span 2;color:var(--lime)}.pedals .action{grid-column:span 2;color:var(--cyan)}
+.contact{text-align:center}.contact p{color:#bbc3d7;line-height:1.8;font-size:13px}footer{text-align:center;padding:25px;color:#8992ad;font-size:10px;letter-spacing:1px}footer strong{color:#fff}
+@media(max-width:760px){.topbar{height:51px}.nav{display:none}.hero-inner{grid-template-columns:1fr;text-align:center}.hero-copy{margin-inline:auto}.actions{justify-content:center}.hero-art{height:265px}.about-grid{grid-template-columns:1fr}.avatar{height:165px}.stage{height:68vh;min-height:460px}.touch-controls{display:flex}.help{display:none}.minimap{width:105px}.hud{max-width:190px;font-size:8px}.game-head{align-items:flex-start}.mission{bottom:112px}.prompt{bottom:112px}.info-card{bottom:112px}section{padding:66px 15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">HAEKAL<span>.</span></a>
+  <nav class="nav" aria-label="Navigasi utama"><a href="#about">Tentang</a><a href="#game">Game City</a><a href="#contact">Penutup</a></nav>
+  <a class="nav-cta" href="#game">Jelajahi Kota ↘</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><i></i> PERSONAL UNIVERSE / 2026</div>
+      <h1>HELLO,<br><span class="outline">I'M HAEKAL.</span></h1>
+      <p class="hero-copy">Selamat datang di dunia digital saya. Saya <strong>M. Haekal Rukamana</strong>, seorang pelajar dari Purwakarta. Ayo jelajahi kota kecil ini dan temukan informasi tentang saya.</p>
+      <div class="actions"><a class="button primary" href="#game">Mulai eksplorasi ✦</a><a class="button" href="#about">Kenali saya ↓</a></div>
+    </div>
+    <div class="hero-art" aria-label="Ilustrasi planet futuristik"><div class="orbit"></div><div class="planet"></div><div class="float-tag tag-a">✦ Curious mind</div><div class="float-tag tag-b">📍 Purwakarta, Indonesia</div></div>
+  </div>
+  <div class="scroll-cue">SCROLL TO EXPLORE</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-kicker">01 / WHO AM I</div>
+    <h2 class="section-title">Sedikit tentang saya.</h2>
+    <div class="about-grid">
+      <div class="panel">
+        <div class="avatar">HR</div>
+        <div class="details">
+          <div class="detail"><span>Nama</span><strong>M. Haekal Rukamana</strong></div>
+          <div class="detail"><span>Profesi</span><strong>Pelajar</strong></div>
+          <div class="detail"><span>Alamat</span><strong>Purwakarta</strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="section-kicker">MY INTRODUCTION</div>
+        <h3 style="font-size:25px;margin:13px 0">Terus belajar, terus berkembang.</h3>
+        <p class="bio">Halo! Saya <strong>M. Haekal Rukamana</strong>. Saat ini saya seorang <strong>pelajar</strong> yang berdomisili di <strong>Purwakarta</strong>. Website ini menjadi ruang digital untuk memperkenalkan diri dengan cara yang lebih interaktif.</p>
+        <p class="bio">Kota di bawah ini adalah dunia mini yang bisa dijelajahi. Kendarai mobil, kumpulkan kristal, dan kunjungi beberapa titik untuk melihat informasi profil.</p>
+        <div class="tags"><span class="tag">PERSONAL PORTFOLIO</span><span class="tag">INTERACTIVE CITY</span><span class="tag">KEEP LEARNING</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="game" style="padding-top:30px">
+  <div class="wrap">
+    <div class="section-kicker">02 / EXPLORE THE CITY</div>
+    <h2 class="section-title">Welcome to Haekal City.</h2>
+    <p class="game-intro">Kota dirancang menggunakan pola jalan yang teratur, blok bangunan yang rapi, taman, toko, dan lalu lintas. Kendarai mobil di jalan, kumpulkan 10 kristal, lalu dekati ikon lokasi dan tekan <strong>E</strong> untuk membuka informasinya.</p>
+
+    <div class="game-shell">
+      <div class="game-head">
+        <div><div class="game-name">HAEKAL CITY / EXPLORATION MODE</div><div class="game-sub">A small organized city to explore</div></div>
+        <div class="stats">
+          <div class="stat"><small>CRYSTALS</small><b id="crystalStat">0 / 10</b></div>
+          <div class="stat"><small>SPEED</small><b id="speedStat">0 km/h</b></div>
+          <div class="stat"><small>TIME</small><b id="timeStat">00:00</b></div>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="world" aria-label="Game kota isometrik yang dapat dimainkan"></canvas>
+        <div class="hud" id="hudText">WASD / ARROW KEYS · E = INTERACT</div>
+        <div class="minimap"><small>MINI MAP</small><canvas id="map" width="220" height="180"></canvas></div>
+        <div class="mission">MISSION: <b id="missionText">COLLECT 10 CRYSTALS</b></div>
+        <div class="toast" id="toast"></div>
+        <div class="prompt" id="prompt">TEKAN E UNTUK BERINTERAKSI</div>
+        <div class="info-card" id="infoCard"><button class="close" id="closeInfo" aria-label="Tutup">×</button><small id="infoLabel">LOCATION</small><h3 id="infoTitle">Lokasi</h3><p id="infoText"></p></div>
+        <div class="overlay" id="startOverlay">
+          <div class="modal">
+            <div class="modal-icon">🏙️</div>
+            <div class="section-kicker">WELCOME TO HAEKAL CITY</div>
+            <h3>Siap menjelajah?</h3>
+            <p>Jelajahi kota yang tertata, lewati gedung dan taman, kumpulkan 10 kristal, lalu kunjungi tiga titik informasi. Gunakan WASD atau tombol panah untuk mengemudi.</p>
+            <button class="button primary" id="startButton">MULAI BERMAIN ▶</button>
+          </div>
+        </div>
+        <div class="overlay hidden" id="endOverlay">
+          <div class="modal">
+            <div class="modal-icon">🏆</div>
+            <div class="section-kicker">MISSION COMPLETE</div>
+            <h3>Hebat, penjelajah!</h3>
+            <p>Kamu berhasil mengumpulkan seluruh kristal di Haekal City.</p>
+            <button class="button primary" id="againButton">MAIN LAGI ↻</button>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="Kontrol layar sentuh">
+          <div class="pad">
+            <button class="up" data-hold="forward" aria-label="Maju">▲</button>
+            <button class="left" data-hold="left" aria-label="Belok kiri">◀</button>
+            <button class="down" data-hold="reverse" aria-label="Mundur">▼</button>
+            <button class="right" data-hold="right" aria-label="Belok kanan">▶</button>
+          </div>
+          <div class="pedals">
+            <button data-hold="brake">BRAKE</button><button class="boost" data-hold="boost">BOOST</button>
+            <button class="action" id="touchInteract">INTERACT / E</button>
+          </div>
+        </div>
+      </div>
+      <div class="game-foot">
+        <div class="help"><span><b>WASD</b> / ARROWS · DRIVE</span><span><b>SHIFT</b> · BOOST</span><span><b>E</b> · INTERACT</span><span><b>R</b> · RESPAWN</span><span><b>P</b> · PAUSE</span></div>
+        <div class="game-buttons"><button class="small" id="pauseButton">Ⅱ PAUSE</button><button class="small" id="respawnButton">↺ RESPAWN</button><button class="small" id="resetButton">RESET GAME</button><button class="small" id="mapButton">HIDE MAP</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:35px">
+  <div class="wrap panel contact">
+    <div class="section-kicker">03 / THE NEXT CHAPTER</div>
+    <h2 class="section-title" style="margin-bottom:12px">Thanks for visiting!</h2>
+    <p>Terima kasih sudah menjelajahi Haekal City.<br>Ini adalah awal dari perjalanan dan cerita saya.</p>
+    <a class="button primary" href="#home" style="margin-top:10px">Kembali ke atas ↑</a>
+  </div>
+</section>
+</main>
+<footer>PERSONAL UNIVERSE · <strong>M. HAEKAL RUKAMANA</strong> · 2026</footer>
+
+<script>
+(() => {
+'use strict';
+
+const $ = (selector) => document.querySelector(selector);
+const stage = $('#stage');
+const canvas = $('#world');
+const ctx = canvas.getContext('2d');
+const mapCanvas = $('#map');
+const mapCtx = mapCanvas.getContext('2d');
+const ui = {
+  crystals: $('#crystalStat'), speed: $('#speedStat'), time: $('#timeStat'),
+  mission: $('#missionText'), toast: $('#toast'), prompt: $('#prompt'),
+  info: $('#infoCard'), infoLabel: $('#infoLabel'), infoTitle: $('#infoTitle'), infoText: $('#infoText'),
+  start: $('#startOverlay'), end: $('#endOverlay'), map: $('.minimap')
+};
+
+const WORLD_EDGE = 132;
+const ROAD_WIDTH = 12;
+const ROAD_GRID = [-120, -80, -40, 0, 40, 80, 120];
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+let width = 800, height = 500, pixelRatio = 1, scale = 2.5;
+let lastFrame = 0, elapsed = 0, found = 0, visited = 0;
+let state = 'ready', toastTimer = 0, nearestLandmark = null;
+let camera = { x: 0, z: 0 };
+const input = { forward: false, reverse: false, left: false, right: false, boost: false, brake: false };
+const player = { x: 0, z: 0, yaw: 0, speed: 0, boost: 100 };
+
+function resizeCanvas() {
+  const rect = stage.getBoundingClientRect();
+  width = Math.max(1, rect.width);
+  height = Math.max(1, rect.height);
+  pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  scale = clamp(Math.min(width / 195, height / 118), 1.5, 3.35);
+}
+new ResizeObserver(resizeCanvas).observe(stage);
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function project(x, z, elevation = 0) {
+  const dx = x - camera.x;
+  const dz = z - camera.z;
+  return {
+    x: width * .5 + (dx - dz) * scale * .92,
+    y: height * .53 + (dx + dz) * scale * .46 - elevation * scale * 1.12
+  };
+}
+function polygon(points, fill, stroke = null, lineWidth = 1) {
+  if (!points.length) return;
+  ctx.beginPath();
+  points.forEach((point, index) => {
+    const p = project(point.x, point.z, point.h || 0);
+    if (index === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+}
+function worldLine(points, color, lineWidth = 1, dash = []) {
+  ctx.beginPath();
+  points.forEach((point, index) => {
+    const p = project(point.x, point.z, point.h || 0);
+    if (index === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  });
+  ctx.strokeStyle = color; ctx.lineWidth = lineWidth; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+}
+function makeBuilding(x, z, w, d, h, palette, name = '') {
+  return { x, z, w, d, h, roof: palette[0], sideA: palette[1], sideB: palette[2], window: palette[3], name };
+}
+
+const palettes = [
+  ['#536781', '#263c57', '#354c68', '#91d9e8'],
+  ['#655b82', '#393451', '#4b4168', '#d5baff'],
+  ['#587b76', '#294c4c', '#365f5a', '#a5ecd4'],
+  ['#8a6675', '#593b54', '#70485e', '#ffc0dc'],
+  ['#65728e', '#34425f', '#475774', '#b6d5ff'],
+  ['#8b785c', '#594a39', '#6f5c43', '#ffe1a2']
+];
+const buildings = [];
+const colliders = [];
+const parks = [];
+const trees = [];
+
+// A fixed city grid keeps every block aligned and prevents random placement.
+for (let row = 0; row < ROAD_GRID.length - 1; row++) {
+  for (let col = 0; col < ROAD_GRID.length - 1; col++) {
+    const minX = ROAD_GRID[col], minZ = ROAD_GRID[row];
+    const cx = minX + 20, cz = minZ + 20;
+    const pattern = (row * 3 + col * 5) % 7;
+    if (pattern === 0 || pattern === 5) {
+      parks.push({ x: cx, z: cz, w: 27, d: 27 });
+      const offsets = [[-8, -7], [8, -7], [-8, 7], [8, 7]];
+      offsets.forEach(([ox, oz], i) => trees.push({ x: cx + ox, z: cz + oz, size: .85 + (i % 2) * .12 }));
+      continue;
+    }
+    const p1 = palettes[(row + col) % palettes.length];
+    const p2 = palettes[(row * 2 + col + 2) % palettes.length];
+    const height1 = 10 + ((row * 7 + col * 3) % 5) * 3.1;
+    const height2 = 8 + ((row * 4 + col * 5 + 2) % 5) * 2.8;
+    const pair = [
+      makeBuilding(cx - 7.2, cz + 7.2, 10.5, 10.5, height1, p1),
+      makeBuilding(cx + 7.2, cz - 7.2, 10.5, 10.5, height2, p2)
+    ];
+    pair.forEach(b => {
+      buildings.push(b);
+      colliders.push({ minX: b.x - b.w / 2 - 1.1, maxX: b.x + b.w / 2 + 1.1, minZ: b.z - b.d / 2 - 1.1, maxZ: b.z + b.d / 2 + 1.1 });
+    });
+  }
+}
+
+const landmarks = [
+  { x: -80, z: 0, name: 'PROFILE HUB', label: '01 / ABOUT ME', text: 'Halo! Saya M. Haekal Rukamana. Saya seorang pelajar yang berdomisili di Purwakarta.' },
+  { x: 40, z: 40, name: 'STUDENT SQUARE', label: '02 / MY ROLE', text: 'Saat ini profesi saya adalah pelajar. Saya terus belajar dan mengembangkan pengetahuan serta keterampilan.' },
+  { x: 0, z: -80, name: 'PURWAKARTA POINT', label: '03 / MY HOME', text: 'Purwakarta adalah kota tempat saya berdomisili. Terima kasih sudah berkunjung ke website pribadi saya.' }
+].map(item => ({ ...item, visited: false }));
+
+const crystalPositions = [
+  [0, -24], [0, 24], [40, 0], [-40, 0], [80, 40], [-80, -40],
+  [40, 80], [-40, -80], [80, -40], [-80, 40]
+];
+const crystals = crystalPositions.map(([x, z], index) => ({ x, z, phase: index * .73, active: true }));
+
+const trafficColors = ['#ffad67', '#72dfff', '#f5f2ff', '#9e8cff', '#f08abd', '#d6ff83'];
+const traffic = [];
+for (let i = 0; i < 8; i++) {
+  const horizontal = i % 2 === 0;
+  const road = ROAD_GRID[(i + 1) % ROAD_GRID.length];
+  traffic.push({ axis: horizontal ? 'x' : 'z', lane: road + (i % 4 < 2 ? -3 : 3), pos: -105 + i * 27, speed: 5.5 + (i % 3) * 1.4, direction: i % 3 === 0 ? -1 : 1, color: trafficColors[i % trafficColors.length] });
+}
+
+const pedestrians = [];
+const pedestrianColors = ['#ff8dc9', '#74eaff', '#d8ff83', '#b4a1ff', '#ffbf7a'];
+// A few pedestrians stay inside park plazas, away from roads and building footprints.
+parks.forEach((park, index) => {
+  if (index % 2 === 0) {
+    pedestrians.push({ x: park.x + (index % 3 - 1) * 2.4, z: park.z + 1.8, phase: index * .71, color: pedestrianColors[index % pedestrianColors.length] });
+  }
+});
+
+function drawGround() {
+  polygon([{x:-WORLD_EDGE,z:-WORLD_EDGE},{x:WORLD_EDGE,z:-WORLD_EDGE},{x:WORLD_EDGE,z:WORLD_EDGE},{x:-WORLD_EDGE,z:WORLD_EDGE}], '#344653');
+  // Park plots sit inside city blocks, never underneath the road lanes.
+  parks.forEach(park => {
+    const x = park.x, z = park.z, w = park.w / 2, d = park.d / 2;
+    polygon([{x:x-w,z:z-d},{x:x+w,z:z-d},{x:x+w,z:z+d},{x:x-w,z:z+d}], '#3c775f', '#74a77e', 1);
+    polygon([{x:x-1.1,z:z-d+2},{x:x+1.1,z:z-d+2},{x:x+1.1,z:z+d-2},{x:x-1.1,z:z+d-2}], '#b5a987');
+    polygon([{x:x-w+2,z:z-1.1},{x:x+w-2,z:z-1.1},{x:x+w-2,z:z+1.1},{x:x-w+2,z:z+1.1}], '#b5a987');
+  });
+  // Roads are drawn as broad, continuous strips aligned to the city grid.
+  ROAD_GRID.forEach(v => {
+    polygon([{x:v-ROAD_WIDTH/2,z:-WORLD_EDGE},{x:v+ROAD_WIDTH/2,z:-WORLD_EDGE},{x:v+ROAD_WIDTH/2,z:WORLD_EDGE},{x:v-ROAD_WIDTH/2,z:WORLD_EDGE}], '#293348');
+    polygon([{x:-WORLD_EDGE,z:v-ROAD_WIDTH/2},{x:WORLD_EDGE,z:v-ROAD_WIDTH/2},{x:WORLD_EDGE,z:v+ROAD_WIDTH/2},{x:-WORLD_EDGE,z:v+ROAD_WIDTH/2}], '#293348');
+    worldLine([{x:v-ROAD_WIDTH/2-.8,z:-WORLD_EDGE},{x:v-ROAD_WIDTH/2-.8,z:WORLD_EDGE}], '#a3b0bd55', .85);
+    worldLine([{x:v+ROAD_WIDTH/2+.8,z:-WORLD_EDGE},{x:v+ROAD_WIDTH/2+.8,z:WORLD_EDGE}], '#a3b0bd55', .85);
+    worldLine([{x:-WORLD_EDGE,z:v-ROAD_WIDTH/2-.8},{x:WORLD_EDGE,z:v-ROAD_WIDTH/2-.8}], '#a3b0bd55', .85);
+    worldLine([{x:-WORLD_EDGE,z:v+ROAD_WIDTH/2+.8},{x:WORLD_EDGE,z:v+ROAD_WIDTH/2+.8}], '#a3b0bd55', .85);
+  });
+  // Broken center lines are interrupted at intersections for a clean road layout.
+  ROAD_GRID.forEach(v => {
+    for (let z = -116; z <= 116; z += 15) {
+      if (ROAD_GRID.some(r => Math.abs(z - r) < 8)) continue;
+      worldLine([{x:v,z:z-4},{x:v,z:z+4}], '#d8e0df86', .85);
+    }
+    for (let x = -116; x <= 116; x += 15) {
+      if (ROAD_GRID.some(r => Math.abs(x - r) < 8)) continue;
+      worldLine([{x:x-4,z:v},{x:x+4,z:v}], '#d8e0df86', .85);
+    }
+  });
+}
+
+function drawBuilding(b) {
+  const x=b.x,z=b.z,w=b.w/2,d=b.d/2,h=b.h;
+  const A={x:x-w,z:z-d,h:0}, B={x:x+w,z:z-d,h:0}, C={x:x+w,z:z+d,h:0}, D={x:x-w,z:z+d,h:0};
+  const At={...A,h}, Bt={...B,h}, Ct={...C,h}, Dt={...D,h};
+  polygon([B,C,Ct,Bt],b.sideA,'#0b1424aa',.9);
+  polygon([D,C,Ct,Dt],b.sideB,'#0b1424aa',.9);
+  // Repeated aligned windows make the building faces look orderly.
+  const floors=Math.max(1,Math.floor(h/4.1));
+  for(let floor=0;floor<floors;floor++){
+    const wy=2.05+floor*3.65;
+    for(let col=0;col<3;col++){
+      const rz=z-d+(col+0.5)*(b.d/3);
+      polygon([{x:x+w+.025,z:rz-.48,h:wy-.58},{x:x+w+.025,z:rz+.48,h:wy-.58},{x:x+w+.025,z:rz+.48,h:wy+.62},{x:x+w+.025,z:rz-.48,h:wy+.62}],b.window+'cc');
+      const rx=x-w+(col+0.5)*(b.w/3);
+      polygon([{x:rx-.48,z:z+d+.025,h:wy-.58},{x:rx+.48,z:z+d+.025,h:wy-.58},{x:rx+.48,z:z+d+.025,h:wy+.62},{x:rx-.48,z:z+d+.025,h:wy+.62}],b.window+'cc');
+    }
+  }
+  polygon([At,Bt,Ct,Dt],b.roof,'#c8d9ee55',1);
+  worldLine([{x:x-w,z:z-d,h:h+.05},{x:x+w,z:z-d,h:h+.05},{x:x+w,z:z+d,h:h+.05},{x:x-w,z:z+d,h:h+.05},{x:x-w,z:z-d,h:h+.05}], '#dbe9ff4d', .7);
+}
+
+function drawTree(tree,t) {
+  const base=project(tree.x,tree.z,0), top=project(tree.x,tree.z,4.1*tree.size);
+  ctx.fillStyle='#1a252e';ctx.beginPath();ctx.ellipse(base.x,base.y+2,scale*1.9,scale*.9,-.2,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#765b42';ctx.lineWidth=Math.max(2,scale*.65);ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(top.x,top.y);ctx.stroke();
+  const r=scale*2.35*tree.size;
+  const gradient=ctx.createRadialGradient(top.x-r*.25,top.y-r*.35,1,top.x,top.y,r);
+  gradient.addColorStop(0,'#a0dca5');gradient.addColorStop(1,'#246b54');
+  ctx.fillStyle=gradient;ctx.beginPath();ctx.ellipse(top.x,top.y,r,r*.78,-.22,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#c4f0bd88';ctx.beginPath();ctx.arc(top.x-r*.28,top.y-r*.17,r*.28,0,Math.PI*2);ctx.fill();
+}
+
+function transformedPoint(x,z,yaw,lx,lz,h=0) {
+  return {x:x+lx*Math.cos(yaw)+lz*Math.sin(yaw),z:z-lx*Math.sin(yaw)+lz*Math.cos(yaw),h};
+}
+function drawCar(x,z,yaw,color,isPlayer=false) {
+  const halfW=isPlayer?1.75:1.45,halfL=isPlayer?2.75:2.35;
+  const base=[transformedPoint(x,z,yaw,-halfW,-halfL,.18),transformedPoint(x,z,yaw,halfW,-halfL,.18),transformedPoint(x,z,yaw,halfW,halfL,.18),transformedPoint(x,z,yaw,-halfW,halfL,.18)];
+  const roof=[transformedPoint(x,z,yaw,-halfW*.68,-halfL*.48,1.12),transformedPoint(x,z,yaw,halfW*.68,-halfL*.48,1.12),transformedPoint(x,z,yaw,halfW*.68,halfL*.38,1.12),transformedPoint(x,z,yaw,-halfW*.68,halfL*.38,1.12)];
+  const shadow=base.map(p=>({...p,h:0}));polygon(shadow,'#07101b88');
+  polygon(base,color,'#17243a',.9);polygon(roof,'#263b55','#c7eaffaa',.7);
+  const front=project(transformedPoint(x,z,yaw,0,halfL*.82,.38).x,transformedPoint(x,z,yaw,0,halfL*.82,.38).z,.38);
+  ctx.fillStyle=isPlayer?'#fff0b0':'#ffe0a1';ctx.shadowColor=isPlayer?'#fff0b0':'#ffdc9a';ctx.shadowBlur=isPlayer?9:4;ctx.beginPath();ctx.arc(front.x,front.y,Math.max(1.4,scale*.34),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  const rear=transformedPoint(x,z,yaw,0,-halfL*.82,.4);const rp=project(rear.x,rear.z,rear.h);ctx.fillStyle='#ff6b78';ctx.beginPath();ctx.arc(rp.x,rp.y,Math.max(1,scale*.25),0,Math.PI*2);ctx.fill();
+  if(isPlayer){const glow=project(x,z,0);ctx.strokeStyle='#ff78c9aa';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(glow.x,glow.y+4,scale*3.2,scale*1.5,0,0,Math.PI*2);ctx.stroke();}
+}
+
+function drawPerson(person,t) {
+  const bob=Math.sin(t*3.3+person.phase)*.22;
+  const base=project(person.x+Math.sin(t+person.phase)*.25,person.z+Math.cos(t*.75+person.phase)*.2,0);
+  const head=project(person.x,person.z,2.15+bob);
+  ctx.strokeStyle='#192235';ctx.lineWidth=Math.max(1.5,scale*.42);ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(head.x,head.y);ctx.stroke();
+  ctx.fillStyle=person.color;ctx.beginPath();ctx.ellipse(head.x,head.y+scale*.78,scale*.8,scale*1.05,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#f1c5a9';ctx.beginPath();ctx.arc(head.x,head.y-scale*.1,scale*.47,0,Math.PI*2);ctx.fill();
+}
+
+function drawCrystal(crystal,t) {
+  if(!crystal.active)return;
+  const p=project(crystal.x,crystal.z,2.5+Math.sin(t*2+crystal.phase)*.35),r=scale*1.15;
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(t*.65+crystal.phase);ctx.shadowColor='#70eaff';ctx.shadowBlur=14;ctx.fillStyle='#78f0ff';ctx.beginPath();ctx.moveTo(0,-r*1.7);ctx.lineTo(r*.85,0);ctx.lineTo(0,r*1.7);ctx.lineTo(-r*.85,0);ctx.closePath();ctx.fill();ctx.strokeStyle='#eaffff';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
+
+function drawLandmark(point,t) {
+  const ground=project(point.x,point.z,0),p=project(point.x,point.z,3.1+Math.sin(t*2+point.x)*.25);
+  ctx.strokeStyle=point.visited?'#d8ff83':'#ff79c7';ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(ground.x,ground.y+3,scale*2.8,scale*1.15,0,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle=point.visited?'#d8ff83':'#ff79c7';ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(ground.x,ground.y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.globalAlpha=1;
+  ctx.fillStyle=point.visited?'#d8ff83':'#ff83ca';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.beginPath();ctx.arc(p.x,p.y,scale*.95,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  ctx.font=`700 ${Math.max(8,scale*2.6)}px system-ui`;ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='#09101e';ctx.shadowBlur=5;ctx.fillText(point.name,p.x,p.y-scale*2.1);ctx.shadowBlur=0;
+}
+
+function drawRoadsideLamps() {
+  for(const road of [-80,0,80]){
+    for(const z of [-100,-60,-20,20,60,100]){
+      if(ROAD_GRID.includes(z))continue;
+      const base=project(road+8.3,z,0),top=project(road+8.3,z,5.2);
+      ctx.strokeStyle='#77849b';ctx.lineWidth=Math.max(1.2,scale*.35);ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(top.x,top.y);ctx.lineTo(top.x-scale*.55,top.y+scale*.12);ctx.stroke();
+      ctx.fillStyle='#a4efff';ctx.shadowColor='#70eaff';ctx.shadowBlur=7;ctx.beginPath();ctx.arc(top.x-scale*.55,top.y+scale*.12,Math.max(1,scale*.4),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    }
+  }
+}
+
+function drawMap() {
+  const w=mapCanvas.width,h=mapCanvas.height;
+  const sx=w/(WORLD_EDGE*2), sy=h/(WORLD_EDGE*2);
+  const mapX=x=>(x+WORLD_EDGE)*sx, mapY=z=>(z+WORLD_EDGE)*sy;
+  mapCtx.clearRect(0,0,w,h);mapCtx.fillStyle='#263b43';mapCtx.fillRect(0,0,w,h);
+  mapCtx.fillStyle='#46546a';
+  ROAD_GRID.forEach(v=>{mapCtx.fillRect(mapX(v)-ROAD_WIDTH*sx/2,0,ROAD_WIDTH*sx,h);mapCtx.fillRect(0,mapY(v)-ROAD_WIDTH*sy/2,w,ROAD_WIDTH*sy);});
+  parks.forEach(p=>{mapCtx.fillStyle='#61a278';mapCtx.fillRect(mapX(p.x-p.w/2),mapY(p.z-p.d/2),p.w*sx,p.d*sy);});
+  mapCtx.fillStyle='#9ba9bb';buildings.forEach(b=>mapCtx.fillRect(mapX(b.x-b.w/2),mapY(b.z-b.d/2),b.w*sx,b.d*sy));
+  crystals.forEach(c=>{if(c.active){mapCtx.fillStyle='#76efff';mapCtx.beginPath();mapCtx.arc(mapX(c.x),mapY(c.z),2.5,0,Math.PI*2);mapCtx.fill();}});
+  landmarks.forEach(p=>{mapCtx.fillStyle=p.visited?'#d8ff83':'#ff79c7';mapCtx.beginPath();mapCtx.arc(mapX(p.x),mapY(p.z),3.2,0,Math.PI*2);mapCtx.fill();});
+  mapCtx.save();mapCtx.translate(mapX(player.x),mapY(player.z));mapCtx.rotate(Math.PI-player.yaw);mapCtx.fillStyle='#fff';mapCtx.beginPath();mapCtx.moveTo(0,-6);mapCtx.lineTo(4.5,5);mapCtx.lineTo(-4.5,5);mapCtx.closePath();mapCtx.fill();mapCtx.restore();
+  mapCtx.strokeStyle='#ffffff55';mapCtx.lineWidth=2;mapCtx.strokeRect(1,1,w-2,h-2);
+}
+
+function drawWorld(t) {
+  ctx.clearRect(0,0,width,height);
+  const sky=ctx.createLinearGradient(0,0,0,height);sky.addColorStop(0,'#182844');sky.addColorStop(.58,'#34495c');sky.addColorStop(1,'#172333');ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);
+  // Soft distant skyline, fixed and symmetrical around the playable city.
+  for(let i=0;i<16;i++){
+    const x=(i/15)*width,buildingH=height*(.1+((i*7)%5)*.018);
+    ctx.fillStyle=i%2?'#24344a':'#202f45';ctx.fillRect(x, height*.32-buildingH, width/22, buildingH);
+  }
+  drawGround();
+  drawRoadsideLamps();
+  const drawables=[];
+  buildings.forEach(b=>drawables.push({depth:b.x+b.z+(b.w+b.d)*.35,draw:()=>drawBuilding(b)}));
+  trees.forEach(tree=>drawables.push({depth:tree.x+tree.z+.4,draw:()=>drawTree(tree,t)}));
+  pedestrians.forEach(p=>drawables.push({depth:p.x+p.z+.8,draw:()=>drawPerson(p,t)}));
+  traffic.forEach(v=>{
+    const x=v.axis==='x'?v.pos:v.lane,z=v.axis==='z'?v.pos:v.lane;
+    const yaw=v.axis==='x'?(v.direction>0?Math.PI/2:-Math.PI/2):(v.direction>0?0:Math.PI);
+    drawables.push({depth:x+z+1.1,draw:()=>drawCar(x,z,yaw,v.color,false)});
+  });
+  crystals.forEach(c=>drawables.push({depth:c.x+c.z+1.4,draw:()=>drawCrystal(c,t)}));
+  landmarks.forEach(p=>drawables.push({depth:p.x+p.z+1.8,draw:()=>drawLandmark(p,t)}));
+  drawables.push({depth:player.x+player.z+2.2,draw:()=>drawCar(player.x,player.z,player.yaw,'#ff70c6',true)});
+  drawables.sort((a,b)=>a.depth-b.depth);drawables.forEach(item=>item.draw());
+  drawMap();
+}
+
+function collides(x,z) {
+  const radius=1.5;
+  if(Math.abs(x)>WORLD_EDGE-4||Math.abs(z)>WORLD_EDGE-4)return true;
+  return colliders.some(b=>x>b.minX-radius&&x<b.maxX+radius&&z>b.minZ-radius&&z<b.maxZ+radius);
+}
+function showToast(message) {
+  ui.toast.textContent=message;ui.toast.classList.add('show');
+  window.clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>ui.toast.classList.remove('show'),1500);
+}
+function updateStats() {
+  ui.crystals.textContent=`${found} / ${crystals.length}`;
+  ui.speed.textContent=`${Math.round(Math.abs(player.speed)*3.6)} km/h`;
+  ui.time.textContent=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(Math.floor(elapsed%60)).padStart(2,'0')}`;
+  ui.mission.textContent=found>=crystals.length?'MISSION COMPLETE':`COLLECT ${crystals.length-found} MORE`;
+}
+function clearInput(){Object.keys(input).forEach(key=>input[key]=false);}
+function updateProximity() {
+  let closest=null,closestDistance=8.5;
+  landmarks.forEach(point=>{const distance=Math.hypot(player.x-point.x,player.z-point.z);if(distance<closestDistance){closest=point;closestDistance=distance;}});
+  nearestLandmark=closest;
+  ui.prompt.classList.toggle('show',!!closest);
+  if(closest)ui.prompt.textContent=`TEKAN E · ${closest.name}`;
+}
+function collectCrystals() {
+  crystals.forEach(crystal=>{
+    if(!crystal.active)return;
+    if(Math.hypot(player.x-crystal.x,player.z-crystal.z)<3.5){
+      crystal.active=false;found++;showToast('✦ KRISTAL DIDAPATKAN +1');updateStats();
+      if(found===crystals.length){state='complete';clearInput();ui.end.classList.remove('hidden');showToast('ALL CRYSTALS COLLECTED!');}
+    }
+  });
+}
+function interact() {
+  if(!nearestLandmark){showToast('Dekati ikon lokasi bercahaya dahulu');return;}
+  if(!nearestLandmark.visited){nearestLandmark.visited=true;visited++;showToast('LOCATION DISCOVERED ✦');}
+  ui.infoLabel.textContent=nearestLandmark.label;ui.infoTitle.textContent=nearestLandmark.name;ui.infoText.textContent=nearestLandmark.text;ui.info.classList.add('show');
+}
+function updateTraffic(dt) {
+  traffic.forEach(vehicle=>{vehicle.pos+=vehicle.speed*vehicle.direction*dt;if(vehicle.pos>WORLD_EDGE-5)vehicle.pos=-WORLD_EDGE+5;if(vehicle.pos<-WORLD_EDGE+5)vehicle.pos=WORLD_EDGE-5;});
+}
+function updateGame(dt,t) {
+  if(state!=='playing')return;
+  elapsed+=dt;
+  const boosting=input.boost&&player.boost>0&&!input.brake;
+  const maxSpeed=boosting?22:14;
+  if(input.forward)player.speed=Math.min(maxSpeed,player.speed+(boosting?23:15)*dt);
+  else if(input.reverse)player.speed=Math.max(-6,player.speed-12*dt);
+  else player.speed*=Math.pow(.982,dt*60);
+  if(input.brake)player.speed*=Math.pow(.76,dt*60);
+  if(Math.abs(player.speed)<.04)player.speed=0;
+  if(boosting&&Math.abs(player.speed)>1)player.boost=Math.max(0,player.boost-32*dt);
+  else player.boost=Math.min(100,player.boost+16*dt);
+  const steer=(input.left?1:0)-(input.right?1:0);
+  if(steer&&Math.abs(player.speed)>.35)player.yaw+=steer*1.85*dt*(player.speed>=0?1:-1);
+  const nextX=player.x+Math.sin(player.yaw)*player.speed*dt;
+  const nextZ=player.z+Math.cos(player.yaw)*player.speed*dt;
+  if(!collides(nextX,nextZ)){player.x=nextX;player.z=nextZ;}
+  else {player.speed*=-.16;if(Math.abs(player.speed)>3)showToast('Pelan-pelan, ada gedung di depan!');}
+  camera.x=lerp(camera.x,player.x,.12);camera.z=lerp(camera.z,player.z,.12);
+  updateTraffic(dt);updateProximity();collectCrystals();updateStats();
+}
+
+function startGame(){state='playing';ui.start.classList.add('hidden');ui.end.classList.add('hidden');lastFrame=performance.now();}
+function pauseGame(){if(state==='playing'){state='paused';clearInput();ui.start.classList.remove('hidden');ui.start.querySelector('.section-kicker').textContent='GAME PAUSED';ui.start.querySelector('h3').textContent='Istirahat sebentar.';ui.start.querySelector('p').textContent='Permainan sedang dijeda. Tekan tombol lanjutkan untuk kembali ke kota.';$('#startButton').textContent='LANJUTKAN ▶';}else if(state==='paused'){startGame();$('#startButton').textContent='MULAI BERMAIN ▶';}}
+function resetGame(){player.x=0;player.z=0;player.yaw=0;player.speed=0;player.boost=100;camera.x=0;camera.z=0;found=0;visited=0;elapsed=0;nearestLandmark=null;landmarks.forEach(p=>p.visited=false);crystals.forEach(c=>c.active=true);clearInput();ui.info.classList.remove('show');ui.prompt.classList.remove('show');ui.end.classList.add('hidden');ui.start.classList.remove('hidden');ui.start.querySelector('.section-kicker').textContent='WELCOME TO HAEKAL CITY';ui.start.querySelector('h3').textContent='Siap menjelajah?';ui.start.querySelector('p').textContent='Jelajahi kota yang tertata, lewati gedung dan taman, kumpulkan 10 kristal, lalu kunjungi tiga titik informasi. Gunakan WASD atau tombol panah untuk mengemudi.';$('#startButton').textContent='MULAI BERMAIN ▶';state='ready';updateStats();}
+function respawn(){player.x=0;player.z=0;player.yaw=0;player.speed=0;camera.x=0;camera.z=0;showToast('Kembali ke pusat kota');}
+
+$('#startButton').addEventListener('click',()=>{if(state==='paused'){startGame();$('#startButton').textContent='MULAI BERMAIN ▶';}else startGame();});
+$('#againButton').addEventListener('click',()=>{resetGame();startGame();});
+$('#pauseButton').addEventListener('click',pauseGame);
+$('#respawnButton').addEventListener('click',respawn);
+$('#resetButton').addEventListener('click',resetGame);
+$('#mapButton').addEventListener('click',()=>{ui.map.style.display=ui.map.style.display==='none'?'block':'none';$('#mapButton').textContent=ui.map.style.display==='none'?'SHOW MAP':'HIDE MAP';});
+$('#closeInfo').addEventListener('click',()=>ui.info.classList.remove('show'));
+$('#touchInteract').addEventListener('click',interact);
+
+const keyMap={w:'forward',arrowup:'forward',s:'reverse',arrowdown:'reverse',a:'left',arrowleft:'left',d:'right',arrowright:'right',shift:'boost',control:'brake'};
+window.addEventListener('keydown',event=>{
+  const key=event.key.toLowerCase();
+  if(keyMap[key]){event.preventDefault();input[keyMap[key]]=true;}
+  if(key==='e'&&!event.repeat&&state==='playing')interact();
+  if(key==='r'&&!event.repeat)respawn();
+  if(key==='p'&&!event.repeat&&(state==='playing'||state==='paused'))pauseGame();
+},{passive:false});
+window.addEventListener('keyup',event=>{const key=event.key.toLowerCase();if(keyMap[key])input[keyMap[key]]=false;});
+window.addEventListener('blur',clearInput);
+document.querySelectorAll('[data-hold]').forEach(button=>{
+  const key=button.dataset.hold;
+  button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);input[key]=true;});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>button.addEventListener(type,()=>input[key]=false));
+});
+
+function frame(now){
+  const dt=Math.min(.04,Math.max(0,(now-lastFrame)/1000||0));lastFrame=now;
+  const t=now/1000;
+  updateGame(dt,t);
+  if(state!=='playing'){camera.x=lerp(camera.x,player.x,.08);camera.z=lerp(camera.z,player.z,.08);}
+  drawWorld(t);
+  requestAnimationFrame(frame);
+}
+
+updateStats();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

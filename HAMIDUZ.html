@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-accent="blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Pelajar Interaktif - hamiduzzulfa arifin</title>
+    <link rel="stylesheet" href="style-hamiduz.css">
+</head>
+<body>
+
+    <!-- Latar Belakang Animasi Aurora -->
+    <div class="aurora-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigasi Mengambang -->
+    <nav class="navbar">
+        <div class="nav-brand" id="navBrand">RR<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#tentang">Biodata</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#perjalanan">Sekolah & Organisasi</a></li>
+            <li><a href="#karya">Karya Tugas</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <div class="nav-controls">
+            <!-- Pemilih Warna Aksen -->
+            <div class="accent-picker" title="Pilih Warna Tema">
+                <button class="accent-dot active" data-color="blue" style="--c:#38bdf8"></button>
+                <button class="accent-dot" data-color="purple" style="--c:#c084fc"></button>
+                <button class="accent-dot" data-color="emerald" style="--c:#34d399"></button>
+                <button class="accent-dot" data-color="amber" style="--c:#fbbf24"></button>
+            </div>
+            <button id="themeToggle" class="icon-btn" title="Ganti Mode Gelap/Terang">☀️</button>
+            <button id="printBtn" class="icon-btn" title="Cetak / Simpan PDF">🖨️</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-card glass">
+            <div class="hero-grid">
+                <div class="profile-frame">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Foto Profil Pelajar" class="profile-photo">
+                    <span class="status-badge">📚 Siswa Aktif • Kelas XI</span>
+                </div>
+                <div class="hero-info">
+                    <p class="greeting">Halo, perkenalkan saya</p>
+                    <h1 class="editable" data-key="fullName">hamiduzzulfa arifin</h1>
+                    <div class="typewriter-box">
+                        <span class="static-role">Seorang </span>
+                        <span id="typewriter" class="dynamic-role"></span><span class="cursor">|</span>
+                    </div>
+                    <p class="hero-bio editable" data-key="shortBio">
+                        Pelajar yang memiliki rasa ingin tahu tinggi di bidang teknologi, desain digital, dan sains. Aktif mengikuti ekstrakurikuler sekolah serta senang belajar membuat website dan karya kreatif.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#kontak" class="btn btn-primary">Terhubung dengan Saya</a>
+                        <button id="copyEmailHero" class="btn btn-glass">📋 hamiduzzulfa@gmail.com</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik Ringkas Pelajar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-num" data-target="11">0</span>
+                    <span class="stat-label">Kelas Saat Ini</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="12">0</span>+
+                    <span class="stat-label">Tugas & Karya Selesai</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="5">0</span>
+                    <span class="stat-label">Prestasi & Piagam</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG SAYA & DATA PRIBADI -->
+        <section id="tentang" class="section">
+            <div class="section-header">
+                <span class="section-tag">01 // PROFIL PELAJAR</span>
+                <h2>Tentang Saya & Biodata</h2>
+            </div>
+
+            <div class="two-col">
+                <div class="glass card">
+                    <h3>Perkenalan Diri</h3>
+                    <p class="editable" data-key="story1">
+                        Halo! Nama saya Rizky. Saya adalah pelajar yang antusias mempelajari hal-hal baru, terutama yang berkaitan dengan komputer, pemrograman dasar, dan desain grafis.
+                    </p>
+                    <br>
+                    <p class="editable" data-key="story2">
+                        Di sekolah, saya berusaha menjaga keseimbangan antara prestasi akademik di kelas dan keaktifan dalam kegiatan organisasi maupun perlombaan antar sekolah.
+                    </p>
+                    <div class="motto-box">
+                        <span>“</span>
+                        <p class="editable" data-key="motto">Belajar hari ini untuk membangun masa depan yang lebih baik esok hari.</p>
+                    </div>
+                </div>
+
+                <div class="glass card">
+                    <h3>Biodata Lengkap</h3>
+                    <ul class="bio-list">
+                        <li>
+                            <span class="bio-label">Nama Panggilan</span>
+                            <span class="bio-val editable" data-key="nickName">zulfa</span>
+                        </li>
+                        <li>
+                            <span class="bio-label">Tempat, Tgl Lahir</span>
+                            <span class="bio-val editable" data-key="birth">jakarta 01 juli 2009</span>
+                        </li>
+                        <li>
+                            <span class="bio-label">Sekolah</span>
+                            <span class="bio-val editable" data-key="school">pondok pesantren indrisiyyah</span>
+                        </li>
+                        <li>
+                            <span class="bio-label">Kelas / Jurusan</span>
+                            <span class="bio-val editable" data-key="grade">XI / Saintek & Informatika</span>
+                        </li>
+                        <li>
+                            <span class="bio-label">Mapel Favorit</span>
+                            <span class="bio-val editable" data-key="favSubject">Informatika, Matematika, Bahasa Inggris</span>
+                        </li>
+                        <li>
+                            <span class="bio-label">Hobi & Cita-cita</span>
+                            <span class="bio-val editable" data-key="hobby">Coding, Membaca • Software Engineer</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEAHLIAN & MINAT DENGAN FILTER -->
+        <section id="keahlian" class="section">
+            <div class="section-header">
+                <span class="section-tag">02 // POTENSI & MINAT</span>
+                <h2>Keahlian & Kemampuan</h2>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="akademik">Akademik & Teknis</button>
+                    <button class="filter-btn" data-filter="soft">Soft Skills</button>
+                    <button class="filter-btn" data-filter="aplikasi">Aplikasi</button>
+                </div>
+            </div>
+
+            <div class="skills-grid" id="skillsContainer">
+                <div class="glass skill-card" data-cat="akademik">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk1">Dasar HTML, CSS & JavaScript</span>
+                        <span class="skill-pct">85%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+                </div>
+                <div class="glass skill-card" data-cat="akademik">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk2">Matematika & Logika Dasar</span>
+                        <span class="skill-pct">88%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:88%"></div></div>
+                </div>
+                <div class="glass skill-card" data-cat="aplikasi">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk3">Canva & Desain Presentasi</span>
+                        <span class="skill-pct">92%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:92%"></div></div>
+                </div>
+                <div class="glass skill-card" data-cat="soft">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk4">Kerja Sama Tim & Diskusi</span>
+                        <span class="skill-pct">90%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+                </div>
+                <div class="glass skill-card" data-cat="soft">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk5">Public Speaking & Presentasi</span>
+                        <span class="skill-pct">84%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:84%"></div></div>
+                </div>
+                <div class="glass skill-card" data-cat="aplikasi">
+                    <div class="skill-top">
+                        <span class="skill-name editable" data-key="sk6">Microsoft Office & Google Docs</span>
+                        <span class="skill-pct">90%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:90%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIWAYAT PENDIDIKAN & EKSTRAKURIKULER -->
+        <section id="perjalanan" class="section">
+            <div class="section-header">
+                <span class="section-tag">03 // PERJALANAN BELAJAR</span>
+                <h2>Pendidikan & Kegiatan Sekolah</h2>
+            </div>
+
+            <div class="two-col">
+                <div class="glass card">
+                    <h3>🏫 Riwayat Sekolah</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <span class="tl-year editable" data-key="ed1Year">2025 – Sekarang</span>
+                            <h4 class="editable" data-key="ed1Title">SMA Negeri 1 Bandung</h4>
+                            <p class="editable" data-key="ed1Desc">Siswa Aktif Kelas XI • Anggota Klub IT Sekolah</p>
+                        </div>
+                        <div class="tl-item">
+                            <span class="tl-year editable" data-key="ed2Year">2022 – 2025</span>
+                            <h4 class="editable" data-key="ed2Title">SMP Negeri 5 Bandung</h4>
+                            <p class="editable" data-key="ed2Desc">Lulus dengan nilai baik • Aktif di kegiatan Pramuka & KIR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass card">
+                    <h3>🏆 Organisasi & Prestasi</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <span class="tl-year editable" data-key="ex1Year">2025 – Sekarang</span>
+                            <h4 class="editable" data-key="ex1Title">Ketua Divisi Multimedia — Ekskul IT Club</h4>
+                            <p class="editable" data-key="ex1Desc">Membantu dokumentasi kegiatan sekolah dan membuat poster acara digital.</p>
+                        </div>
+                        <div class="tl-item">
+                            <span class="tl-year editable" data-key="ex2Year">2025</span>
+                            <h4 class="editable" data-key="ex2Title">Finalis Lomba Desain Web Tingkat Pelajar</h4>
+                            <p class="editable" data-key="ex2Desc">Membuat halaman website edukasi bertema lingkungan hidup menggunakan HTML & CSS.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERI KARYA & TUGAS SEKOLAH -->
+        <section id="karya" class="section">
+            <div class="section-header">
+                <span class="section-tag">04 // HASIL BELAJAR</span>
+                <h2>Karya & Proyek Tugas Sekolah</h2>
+            </div>
+
+            <div class="projects-grid">
+                <article class="glass project-card" data-title="Website Biodata Pribadi" data-desc="Tugas mata pelajaran Informatika membuat halaman profil interaktif menggunakan HTML, CSS, dan JavaScript." data-tech="HTML5, CSS3, JavaScript">
+                    <div class="project-thumb" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">💻</div>
+                    <div class="project-body">
+                        <span class="project-cat">Tugas Informatika</span>
+                        <h3 class="editable" data-key="pj1Title">Website Biodata Pribadi</h3>
+                        <p class="editable" data-key="pj1Desc">Halaman profil diri responsif dengan fitur mode gelap dan edit teks.</p>
+                        <button class="btn-link open-modal">Lihat Detail →</button>
+                    </div>
+                </article>
+
+                <article class="glass project-card" data-title="Poster Kampanye Go Green" data-desc="Desain poster digital untuk kampanye pengurangan sampah plastik di lingkungan sekolah." data-tech="Canva, Desain Grafis">
+                    <div class="project-thumb" style="background: linear-gradient(135deg, #10b981, #059669);">🌱</div>
+                    <div class="project-body">
+                        <span class="project-cat">Desain Poster</span>
+                        <h3 class="editable" data-key="pj2Title">Poster Kampanye Go Green</h3>
+                        <p class="editable" data-key="pj2Desc">Karya visual untuk majalah dinding digital dan media sosial OSIS.</p>
+                        <button class="btn-link open-modal">Lihat Detail →</button>
+                    </div>
+                </article>
+
+                <article class="glass project-card" data-title="Presentasi Sejarah Nusantara" data-desc="Slide presentasi interaktif dilengkapi infografis dan kuis singkat untuk tugas kelompok." data-tech="Google Slides, Infografis">
+                    <div class

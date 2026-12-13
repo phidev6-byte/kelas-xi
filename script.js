@@ -1,152 +1,177 @@
-// 1. Efek Ketikan (Typing Animation) pada Hero Section
-const typingRoles = [
-  "Siswa XI TJKT - SMK Fadris",
-  "Network & MikroTik Enthusiast",
-  "Linux Server Administrator",
-  "Cyber Security Learner"
-];
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
 
-const typingElement = document.getElementById("typing-text");
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function typeEffect() {
-  const currentText = typingRoles[roleIndex];
-
-  if (!isDeleting) {
-    typingElement.textContent = currentText.substring(0, charIndex + 1);
-    charIndex++;
-
-    if (charIndex === currentText.length) {
-      isDeleting = true;
-      setTimeout(typeEffect, 1800);
-      return;
-    }
-  } else {
-    typingElement.textContent = currentText.substring(0, charIndex - 1);
-    charIndex--;
-
-    if (charIndex === 0) {
-      isDeleting = false;
-      roleIndex = (roleIndex + 1) % typingRoles.length;
-    }
-  }
-
-  const speed = isDeleting ? 45 : 85;
-  setTimeout(typeEffect, speed);
-}
-
-typeEffect();
-
-// 2. Animasi Latar Belakang Cyber Network (Particle Nodes)
-const canvas = document.getElementById("cyber-canvas");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-const particleCount = 65;
-const maxDistance = 135;
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 0.75;
-    this.vy = (Math.random() - 0.5) * 0.75;
-    this.radius = Math.random() * 2 + 1;
-  }
-
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-
-    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-  }
-
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(0, 240, 255, 0.75)";
-    ctx.fill();
-  }
-}
-
-function initParticles() {
-  particles = [];
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-}
-
-function animateNetwork() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (let i = 0; i < particles.length; i++) {
-    particles[i].update();
-    particles[i].draw();
-
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < maxDistance) {
-        const opacity = 1 - distance / maxDistance;
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(0, 240, 255, ${opacity * 0.25})`;
-        ctx.lineWidth = 1;
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-
-  requestAnimationFrame(animateNetwork);
-}
-
-initParticles();
-animateNetwork();
-
-// 3. Animasi Progress Bar Keahlian saat Di-scroll
-const progressBars = document.querySelectorAll(".progress-fill");
-
-const skillObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        bar.style.width = bar.getAttribute("data-width");
-        skillObserver.unobserve(bar);
-      }
+    // 1. Muat Data Tersimpan dari LocalStorage (Khusus Versi Pelajar)
+    const STORAGE_KEY = "biodata_pelajar_v1";
+    const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    document.querySelectorAll(".editable").forEach(el => {
+        const key = el.dataset.key;
+        if (key && savedData[key]) {
+            el.textContent = savedData[key];
+        }
     });
-  },
-  { threshold: 0.3 }
-);
 
-progressBars.forEach((bar) => skillObserver.observe(bar));
+    const savedTheme = localStorage.getItem("biodata_theme");
+    const savedAccent = localStorage.getItem("biodata_accent");
+    if (savedTheme) htmlEl.setAttribute("data-theme", savedTheme);
+    if (savedAccent) {
+        htmlEl.setAttribute("data-accent", savedAccent);
+        document.querySelectorAll(".accent-dot").forEach(d => {
+            d.classList.toggle("active", d.dataset.color === savedAccent);
+        });
+    }
 
-// 4. Toggle Menu Mobile & Tahun Otomatis di Footer
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+    // 2. Efek Typewriter Dinamis (Peran Pelajar)
+    const roles = [
+        "Pelajar SMA",
+        "Penggemar Teknologi & Coding",
+        "Anggota Ekskul IT",
+        "Pembelajar Kreatif"
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typeEl = document.getElementById("typewriter");
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+    function runTypewriter() {
+        const current = roles[roleIdx];
+        typeEl.textContent = deleting
+            ? current.substring(0, charIdx--)
+            : current.substring(0, charIdx++);
+
+        let speed = deleting ? 50 : 95;
+        if (!deleting && charIdx === current.length + 1) {
+            deleting = true;
+            speed = 1500;
+        } else if (deleting && charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            speed = 350;
+        }
+        setTimeout(runTypewriter, speed);
+    }
+    runTypewriter();
+
+    // 3. Animasi Penghitung Angka (Counter)
+    document.querySelectorAll(".stat-num").forEach(counter => {
+        const target = +counter.dataset.target;
+        let count = 0;
+        const step = Math.max(1, Math.ceil(target / 35));
+        const timer = setInterval(() => {
+            count += step;
+            if (count >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = count;
+            }
+        }, 45);
+    });
+
+    // 4. Toggle Mode Gelap / Terang
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.textContent = htmlEl.getAttribute("data-theme") === "light" ? "🌙" : "☀️";
+    themeToggle.addEventListener("click", () => {
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        localStorage.setItem("biodata_theme", next);
+        themeToggle.textContent = next === "light" ? "🌙" : "☀️";
+    });
+
+    // 5. Pemilih Warna Aksen
+    document.querySelectorAll(".accent-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+            document.querySelectorAll(".accent-dot").forEach(d => d.classList.remove("active"));
+            dot.classList.add("active");
+            const color = dot.dataset.color;
+            htmlEl.setAttribute("data-accent", color);
+            localStorage.setItem("biodata_accent", color);
+        });
+    });
+
+    // 6. Filter Kategori Keahlian
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.dataset.filter;
+            document.querySelectorAll(".skill-card").forEach(card => {
+                card.style.display = (filter === "all" || card.dataset.cat === filter) ? "block" : "none";
+            });
+        });
+    });
+
+    // 7. Mode Edit Langsung + Simpan Otomatis
+    const editBtn = document.getElementById("toggleEditBtn");
+    let editMode = false;
+
+    editBtn.addEventListener("click", () => {
+        editMode = !editMode;
+        const editables = document.querySelectorAll(".editable");
+
+        if (editMode) {
+            editables.forEach(el => {
+                el.contentEditable = "true";
+                el.classList.add("is-editing");
+            });
+            editBtn.textContent = "💾 Simpan Perubahan";
+            showToast("Mode Edit Aktif — Klik teks mana saja untuk mengubah datamu");
+        } else {
+            const toSave = {};
+            editables.forEach(el => {
+                el.contentEditable = "false";
+                el.classList.remove("is-editing");
+                if (el.dataset.key) toSave[el.dataset.key] = el.textContent.trim();
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+            editBtn.textContent = "✏️ Edit Biodata";
+            showToast("Perubahan berhasil disimpan di browser!");
+        }
+    });
+
+    // 8. Reset Data ke Default
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    });
+
+    // 9. Salin Kontak & Cetak PDF
+    document.getElementById("copyEmailHero").addEventListener("click", () => {
+        const email = document.getElementById("emailVal").textContent.trim();
+        navigator.clipboard.writeText(email);
+        showToast("Email disalin: " + email);
+    });
+
+    document.querySelectorAll(".mini-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetText = document.getElementById(btn.dataset.copy).textContent.trim();
+            navigator.clipboard.writeText(targetText);
+            showToast("Berhasil disalin: " + targetText);
+        });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // 10. Modal Detail Karya
+    const modal = document.getElementById("projectModal");
+    document.querySelectorAll(".open-modal").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const card = e.target.closest(".project-card");
+            document.getElementById("modalTitle").textContent = card.dataset.title;
+            document.getElementById("modalDesc").textContent = card.dataset.desc;
+            document.getElementById("modalTech").textContent = card.dataset.tech;
+            modal.classList.add("open");
+        });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+    });
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+    }
 });
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();

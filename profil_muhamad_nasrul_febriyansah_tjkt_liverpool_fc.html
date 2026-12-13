@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Nasrul Febriyansah | TJKT & Liverpool FC</title>
+    
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Modern -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        lfcRed: '#C8102E',
+                        lfcDarkRed: '#8A081D',
+                        lfcGold: '#F6EB61',
+                        lfcTrophy: '#D4AF37',
+                        lfcTeal: '#00B2A9',
+                        lfcDark: '#0A0D12',
+                        lfcCard: '#121721',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(200, 16, 46, 0.5), 0 0 40px rgba(212, 175, 55, 0.2)' },
+                            '50%': { boxShadow: '0 0 35px rgba(200, 16, 46, 0.85), 0 0 60px rgba(212, 175, 55, 0.45)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styling untuk Efek Kaca, Gradien, dan 3D Player Card */
+        body {
+            background-color: #0A0D12;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(18, 23, 33, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-red {
+            background: linear-gradient(135deg, rgba(200, 16, 46, 0.22) 0%, rgba(18, 23, 33, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(200, 16, 46, 0.45);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #FFF3A1 0%, #D4AF37 45%, #F6EB61 75%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .red-gold-gradient {
+            background: linear-gradient(135deg, #C8102E 0%, #9E0B22 60%, #D4AF37 100%);
+        }
+
+        /* Player Card 3D Tilt & Holographic Shine */
+        .player-card-wrapper {
+            perspective: 1200px;
+        }
+
+        .player-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(246, 235, 97, 0.18) 45%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(0, 178, 169, 0.15) 55%,
+                transparent 80%
+            );
+            background-size: 200% 200%;
+            animation: shimmer 4s infinite linear;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        /* Animasi Transisi Overlay Masuk */
+        #welcome-overlay {
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #welcome-overlay.hide-overlay {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0D12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8102E;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-lfcRed selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. WELCOME SCREEN / INTRO OVERLAY ("YOU'LL NEVER WALK ALONE" & SALAH) -->
+    <!-- ===================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-lfcDark overflow-y-auto px-4 py-8">
+        <!-- Background Stadion Anfield & Efek Cahaya Merah-Emas -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Anfield Stadium Atmosphere" 
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover opacity-25 scale-105 filter saturate-150">
+            <div class="absolute inset-0 bg-gradient-to-b from-lfcDark/80 via-lfcDarkRed/40 to-lfcDark"></div>
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-lfcRed/30 rounded-full blur-[120px]"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-lfcTrophy/25 rounded-full blur-[120px]"></div>
+        </div>
+
+        <!-- Konten Utama Welcome Screen -->
+        <div class="relative z-10 max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-red rounded-3xl p-6 sm:p-10 shadow-2xl border border-lfcTrophy/30">
+            
+            <!-- Kolom Kiri: Teks Sambutan YNWA -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lfcRed/30 border border-lfcRed text-lfcGold text-xs sm:text-sm font-semibold tracking-wider uppercase">
+                    <i class="fa-solid fa-crown text-lfcTrophy"></i>
+                    <span>6x European Champions • Anfield Spirit</span>
+                </div>
+
+                <h1 class="font-heading font-black text-4xl sm:text-6xl lg:text-7xl leading-none tracking-tight">
+                    <span class="block text-white drop-shadow-md">YOU'LL NEVER</span>
+                    <span class="block gold-text-gradient mt-1 drop-shadow-lg">WALK ALONE</span>
+                </h1>
+
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Selamat datang di ruang digital <strong class="text-white">Muhamad Nasrul Febriyansah</strong>. 
+                    Menyatukan semangat juara <span class="text-lfcGold font-semibold">Liverpool FC</span>, ketangguhan teknologi jaringan <span class="text-lfcTeal font-semibold">TJKT</span>, dan gairah di lapangan hijau.
+                </p>
+
+                <!-- Tombol Masuk Interaktif -->
+                <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <button id="enter-btn" onclick="enterSite()" 
+                            class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-heading font-bold text-base sm:text-lg text-white red-gold-gradient animate-pulse-glow hover:scale-105 active:scale-95 transition-all duration-300 shadow-xl cursor-pointer w-full sm:w-auto">
+                        <span>Masuk ke Profil</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </button>
+                    <div class="text-xs text-slate-400 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-lfcTeal animate-ping"></span>
+                        <span>Bogor • Kelas 5 TJKT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Visual Mohamed Salah Memegang Trofi UCL -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-[340px] rounded-2xl overflow-hidden border-2 border-lfcTrophy/60 shadow-[0_0_40px_rgba(212,175,55,0.3)] bg-gradient-to-b from-lfcRed/40 to-lfcDark group">
+                    <!-- Badge UCL -->
+                    <div class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-lfcTrophy/50 flex items-center gap-1.5 text-xs font-bold text-lfcGold">
+                        <i class="fa-solid fa-trophy text-lfcTrophy"></i>
+                        <span>UCL CHAMPION</span>
+                    </div>
+
+                    <!-- Foto Mo Salah + Fallback Ilustrasi SVG Eksklusif Mo Salah & Trofi UCL -->
+                    <div class="relative aspect-[4/5] w-full overflow-hidden flex items-end justify-center bg-gradient-to-t from-lfcDark via-lfcDarkRed/50 to-slate-900">
+                        <img id="salah-ucl-img"
+                             src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/800px-Mohamed_Salah_2018.jpg"
+                             alt="Mohamed Salah Liverpool FC"
+                             onerror="handleSalahFallback()"
+                             class="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Overlay Trofi UCL & Efek Cahaya Juara -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-lfcDark via-lfcDark/20 to-transparent"></div>
+                        
+                        <!-- Emblem Trofi Liga Champions (Big Ears) SVG Mengkilap di Samping Salah -->
+                        <div class="absolute bottom-14 right-3 z-20 animate-float drop-shadow-[0_0_15px_rgba(246,235,97,0.8)]">
+                            <svg width="78" height="92" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Trofi Liga Champions">
+                                <defs>
+                                    <linearGradient id="trophySilver" x1="0" y1="0" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="45%" stop-color="#E2E8F0"/>
+                                        <stop offset="75%" stop-color="#94A3B8"/>
+                                        <stop offset="100%" stop-color="#F8FAFC"/>
+                                    </linearGradient>
+                                    <linearGradient id="trophyGoldTrim" x1="20" y1="10" x2="80" y2="110" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFF3A1"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#F6EB61"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Gagang Kiri (Big Ear) -->
+                                <path d="M28 28C10 24 6 48 22 58C27 61 32 60 34 58" stroke="url(#trophySilver)" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Gagang Kanan (Big Ear) -->
+                                <path d="M72 28C90 24 94 48 78 58C73 61 68 60 66 58" stroke="url(#trophySilver)" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Badan Piala -->
+                                <path d="M26 20H74L68 62C66 74 58 80 50 80C42 80 34 74 32 62L26 20Z" fill="url(#trophySilver)" stroke="url(#trophyGoldTrim)" stroke-width="2.5"/>
+                                <!-- Leher & Dudukan -->
+                                <rect x="44" y="80" width="12" height="16" rx="2" fill="url(#trophySilver)"/>
+                                <path d="M30 96H70L76 110H24L30 96Z" fill="url(#trophyGoldTrim)"/>
+                                <!-- Bintang UCL di Tengah Piala -->
+                                <polygon points="50,36 53,45 62,45 55,50 58,59 50,53 42,59 45,50 38,45 47,45" fill="#C8102E"/>
+                            </svg>
+                        </div>
+
+                        <!-- Caption Bawah Kartu Salah -->
+                        <div class="absolute bottom-0 inset-x-0 p-4 z-20 bg-gradient-to-t from-black/95 via-black/75 to-transparent">
+                            <p class="font-heading font-extrabold text-lg text-white leading-tight flex items-center gap-2">
+                                <span>Mohamed Salah #11</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-lfcRed text-white">THE EGYPTIAN KING</span>
+                            </p>
+                            <p class="text-xs text-lfcGold mt-0.5">Inspirasi Juara Eropa • Madrid 2019</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. NAVBAR MODERN STICKY                                               -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 glass-panel border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl red-gold-gradient flex items-center justify-center text-white font-heading font-black text-lg shadow-lg group-hover:rotate-6 transition-transform">
+                    MN
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-white text-sm sm:text-base block leading-none">Nasrul Febriyansah</span>
+                    <span class="text-[11px] text-lfcGold font-semibold tracking-wider uppercase">TJKT • LFC Fans</span>
+                </div>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-lfcGold transition-colors">Beranda</a>
+                <a href="#biodata" class="hover:text-lfcGold transition-colors">Kartu Pemain</a>
+                <a href="#keahlian" class="hover:text-lfcGold transition-colors">TJKT & Bola</a>
+                <button onclick="reopenWelcome()" class="px-4 py-2 rounded-xl bg-lfcRed/20 border border-lfcRed/50 text-white hover:bg-lfcRed transition-all flex items-center gap-2 text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-trophy text-lfcGold"></i>
+                    <span>Intro YNWA</span>
+                </button>
+            </nav>
+
+            <!-- Tombol Mobile -->
+            <button onclick="reopenWelcome()" class="md:hidden px-3 py-2 rounded-xl bg-lfcRed text-white text-xs font-bold flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-trophy text-lfcGold"></i>
+                <span>YNWA</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HERO SECTION DENGAN BACKGROUND PEMAIN LIVERPOOL FC & PARALLAX      -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <!-- Background Pemain Liverpool & Stadion Dinamis -->
+        <div class="absolute inset-0 z-0">
+            <!-- Layer Foto Aksi Sepak Bola / Stadion Merah Anfield -->
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Liverpool Football Pitch Background" 
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover opacity-30 scale-105 filter contrast-125">
+            
+            <!-- Gradien Overlay Khas Liverpool Crimson & Dark -->
+            <div class="absolute inset-0 bg-gradient-to-r from-lfcDark via-lfcDark/90 to-lfcDarkRed/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-lfcDark via-transparent to-lfcDark/70"></div>
+            
+            <!-- Cahaya Glow Dinamis -->
+            <div class="absolute top-1/4 right-1/4 w-80 h-80 bg-lfcRed/30 rounded-full blur-[110px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 left-10 w-72 h-72 bg-lfcTeal/20 rounded-full blur-[100px]"></div>
+        </div>
+
+        <!-- Kanvas Partikel Halus (Bintang / Percikan Api Anfield) -->
+        <canvas id="anfield-particles" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Teks Utama Hero -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <!-- Badge Status -->
+                <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full glass-red text-xs sm:text-sm font-bold tracking-wide">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lfcRed animate-ping"></span>
+                    <span class="text-white">TJKT</span>
+                    <span class="text-lfcGold">•</span>
+                    <span class="text-lfcGold">LIVERPOOL FC FAN</span>
+                    <span class="text-lfcGold">•</span>
+                    <span class="text-lfcTeal">BOGOR</span>
+                </div>
+
+                <!-- Nama Lengkap -->
+                <h1 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.08]">
+                    <span class="text-slate-200 block text-2xl sm:text-3xl font-bold mb-2">Halo, Saya</span>
+                    <span class="text-white">Muhamad Nasrul</span>
+                    <span class="block gold-text-gradient mt-1">Febriyansah</span>
+                </h1>
+
+                <!-- Kutipan YNWA -->
+                <div class="inline-block px-5 py-3 rounded-2xl bg-white/5 border-l-4 border-lfcRed backdrop-blur-md">
+                    <p class="font-heading italic font-bold text-lg sm:text-xl text-lfcGold tracking-wide">
+                        "You'll Never Walk Alone"
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Siswa Kelas 5 Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) asal Bogor yang mencintai dunia jaringan & sepak bola.
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#biodata" class="px-7 py-4 rounded-2xl font-heading font-bold text-sm sm:text-base text-white bg-lfcRed hover:bg-lfcDarkRed transition-all shadow-lg shadow-lfcRed/30 hover:-translate-y-1 flex items-center gap-2.5">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Lihat Kartu Profil</span>
+                    </a>
+                    <a href="#keahlian" class="px-7 py-4 rounded-2xl font-heading font-bold text-sm sm:text-base text-white glass-panel hover:border-lfcGold/60 transition-all hover:-translate-y-1 flex items-center gap-2.5">
+                        <i class="fa-solid fa-futbol text-lfcGold"></i>
+                        <span>TJKT & Hobi Bola</span>
+                    </a>
+                </div>
+
+                <!-- Mini Statistik -->
+                <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0">
+                    <div class="glass-panel rounded-2xl p-3 text-center">
+                        <p class="font-heading font-black text-xl sm:text-2xl text-lfcGold">Kelas 5</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Tingkat</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-3 text-center">
+                        <p class="font-heading font-black text-xl sm:text-2xl text-lfcTeal">TJKT</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Jurusan</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-3 text-center">
+                        <p class="font-heading font-black text-xl sm:text-2xl text-lfcRed">Bogor</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Kota Asal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan Hero: Visual Pemain Liverpool & Bola Interaktif -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <!-- Lingkaran Orbit Belakang -->
+                    <div class="absolute inset-0 rounded-full border border-dashed border-lfcGold/30 animate-spin-slow"></div>
+                    
+                    <!-- Kartu Visual Utama -->
+                    <div class="relative glass-red rounded-3xl p-5 sm:p-6 shadow-2xl border border-lfcRed/50 animate-float">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/800px-Mohamed_Salah_2018.jpg" 
+                                 alt="Pemain Liverpool FC" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80'"
+                                 class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-lfcDark via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg bg-lfcRed text-white font-heading font-bold text-xs">
+                                    THE REDS SPIRIT
+                                </span>
+                                <span class="px-3 py-1 rounded-lg bg-black/70 text-lfcGold font-heading font-bold text-xs border border-lfcGold/40">
+                                    ★ 6 UCL
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Info Singkat di Bawah Gambar -->
+                        <div class="mt-4 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-slate-400">Hobi Utama</p>
+                                <p class="font-heading font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-futbol text-lfcGold"></i>
+                                    <span>Bermain Sepak Bola</span>
+                                </p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-lfcGold/15 border border-lfcGold/40 flex items-center justify-center text-lfcGold text-xl">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. KARTU PROFIL / BIODATA INTERAKTIF (GAYA FC PLAYER CARD 3D TILT)    -->
+    <!-- ===================================================================== -->
+    <section id="biodata" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="px-3.5 py-1 rounded-full bg-lfcRed/20 border border-lfcRed/40 text-lfcGold text-xs font-bold uppercase tracking-widest">
+                    Official Player & Student Card
+                </span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">
+                    Profil & <span class="gold-text-gradient">Biodata Diri</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Arahkan kursor atau sentuh kartu pemain di bawah untuk melihat efek interaktif 3D.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Kiri: Kartu Pemain FC 3D Tilt -->
+                <div class="lg:col-span-5 flex justify-center player-card-wrapper">
+                    <div id="fc-player-card" class="player-card w-full max-w-[340px] rounded-[2rem] p-6 bg-gradient-to-br from-[#8A081D] via-[#C8102E] to-[#1A0509] border-2 border-lfcGold shadow-[0_20px_60px_rgba(200,16,46,0.45)] select-none">
+                        
+                        <!-- Bagian Atas Kartu: Rating, Posisi, Bendera & Klub -->
+                        <div class="flex justify-between items-start">
+                            <div class="text-center">
+                                <span class="font-heading font-black text-5xl text-lfcGold leading-none drop-shadow">99</span>
+                                <span class="block font-heading font-extrabold text-sm text-white tracking-wider mt-1">TJKT</span>
+                                <div class="w-8 h-0.5 bg-lfcGold/50 mx-auto my-2"></div>
+                                <!-- Ikon Kota Bogor / Indonesia -->
+                                <div class="w-8 h-5 mx-auto rounded overflow-hidden border border-white/30 shadow-sm flex flex-col">
+                                    <div class="h-1/2 bg-red-600"></div>
+                                    <div class="h-1/2 bg-white"></div>
+                                </div>
+                                <div class="mt-2 text-lfcGold text-lg" title="Liverpool FC Spirit">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+
+                            <!-- Avatar / Foto Profil -->
+                            <div class="relative w-44 h-44 rounded-2xl overflow-hidden border-2 border-lfcGold/60 bg-lfcDark/60 shadow-inner flex items-center justify-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/800px-Mohamed_Salah_2018.jpg" 
+                                     alt="Avatar Pemain" 
+                                     onerror="this.style.display='none'"
+                                     class="w-full h-full object-cover object-top opacity-85 mix-blend-luminosity">
+                                <div class="absolute inset-0 bg-gradient-to-t from-lfcDarkRed via-transparent to-transparent"></div>
+                                <div class="absolute bottom-2 inset-x-0 text-center">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-black/75 text-lfcGold font-heading font-bold text-[10px] tracking-wider uppercase border border-lfcGold/40">
+                                        KELAS 5 • BOGOR
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nama Pemain di Kartu -->
+                        <div class="mt-4 text-center border-y border-lfcGold/40 py-2.5">
+                            <h3 class="font-heading font-black text-xl text-white tracking-wide uppercase">
+                                M. NASRUL F.
+                            </h3>
+                            <p class="text-[11px] text-lfcGold font-semibold tracking-widest uppercase">
+                                Teknik Jaringan Komputer & Telekomunikasi
+                            </p>
+                        </div>
+
+                        <!-- Statistik Atribut Kartu -->
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-2 mt-4 text-sm font-heading font-bold px-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">96</span>
+                                <span class="text-white/90">PAC <span class="text-[10px] font-normal text-slate-300">(Bola)</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">95</span>
+                                <span class="text-white/90">NET <span class="text-[10px] font-normal text-slate-300">(TJKT)</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">94</span>
+                                <span class="text-white/90">DRI <span class="text-[10px] font-normal text-slate-300">(Skill)</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">98</span>
+                                <span class="text-white/90">PAS <span class="text-[10px] font-normal text-slate-300">(Team)</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">92</span>
+                                <span class="text-white/90">DEF <span class="text-[10px] font-normal text-slate-300">(Sec)</span></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lfcGold">99</span>
+                                <span class="text-white/90">YNWA <span class="text-[10px] font-normal text-slate-300">(LFC)</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Footer Kartu -->
+                        <div class="mt-4 pt-2 border-t border-lfcGold/30 flex items-center justify-between text-[10px] text-lfcGold/90 font-semibold">
+                            <span>BOGOR, JAWA BARAT</span>
+                            <span>SEASON 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Detail Biodata Lengkap & Interaktif -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <h3 class="font-heading font-bold text-xl sm:text-2xl text-white">Informasi Lengkap</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">Identitas pelajar dan minat olahraga</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-lfcTeal/20 text-lfcTeal border border-lfcTeal/40 text-xs font-bold">
+                                Aktif
+                            </span>
+                        </div>
+
+                        <!-- Grid Item Biodata -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Nama -->
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-lfcRed/15 border border-white/5 hover:border-lfcRed/40 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-lfcRed/20 text-lfcRed flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Nama Lengkap</p>
+                                        <p class="font-heading font-bold text-white text-sm sm:text-base">Muhamad Nasrul Febriyansah</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kelas -->
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-lfcGold/15 border border-white/5 hover:border-lfcGold/40 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-lfcGold/20 text-lfcGold flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Kelas</p>
+                                        <p class="font-heading font-bold text-white text-sm sm:text-base">Kelas 5</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jurusan -->
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-lfcTeal/15 border border-white/5 hover:border-lfcTeal/40 transition-all group sm:col-span-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-lfcTeal/20 text-lfcTeal flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-network-wired"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Jurusan</p>
+                                        <p class="font-heading font-bold text-white text-sm sm:text-base">TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alamat -->
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-lfcRed/15 border border-white/5 hover:border-lfcRed/40 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-lfcRed/20 text-lfcRed flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Alamat</p>
+                                        <p class="font-heading font-bold text-white text-sm sm:text-base">Bogor, Jawa Barat</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hobi -->
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-lfcGold/15 border border-white/5 hover:border-lfcGold/40 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-lfcGold/20 text-lfcGold flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-futbol"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Hobi</p>
+                                        <p class="font-heading font-bold text-white text-sm sm:text-base">Bermain Bola</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Salin Profil Cepat -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="copyProfileInfo()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-lfcRed text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Biodata</span>
+                            </button>
+                            <span id="copy-feedback" class="text-xs text-lfcTeal font-semibold opacity-0 transition-opacity duration-300">
+                                <i class="fa-solid fa-check-circle"></i> Biodata berhasil disalin!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MINAT & KEAHLIAN (TJKT X SEPAK BOLA & LIVERPOOL FC)                -->
+    <!-- ===================================================================== -->
+    <section id="keahlian" class="py-20 relative bg-gradient-to-b from-transparent via-lfcDarkRed/15 to-transparent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="px-3.5 py-1 rounded-full bg-lfcTeal/20 border border-lfcTeal/40 text-lfcTeal text-xs font-bold uppercase tracking-widest">
+                    Passion & Skillset
+                </span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">
+                    Sinergi <span class="text-lfcTeal">TJKT</span> & <span class="gold-text-gradient">Sepak Bola</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Seperti strategi Gegenpressing di Anfield, membangun jaringan komputer membutuhkan kecepatan, ketepatan, dan kerja sama tim.
+                </p>
+            </div>
+
+            <!-- Filter Tab Interaktif -->
+            <div class="flex justify-center gap-3 mb-10">
+                <button onclick="filterCards('all')" id="tab-all" class="tab-btn active px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-lfcRed text-white shadow-lg transition-all cursor-pointer">
+                    Semua Dunia
+                </button>
+                <button onclick="filterCards('tjkt')" id="tab-tjkt" class="tab-btn px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm glass-panel text-slate-300 hover:text-white transition-all cursor-pointer">
+                    Dunia TJKT
+                </button>
+                <button onclick="filterCards('bola')" id="tab-bola" class="tab-btn px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm glass-panel text-slate-300 hover:text-white transition-all cursor-pointer">
+                    Sepak Bola & LFC
+                </button>
+            </div>
+
+            <!-- Grid Kartu Minat & Keahlian -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: TJKT -->
+                <div data-category="tjkt" class="skill-card glass-panel rounded-3xl p-6 hover:-translate-y-2 transition-all duration-300 border border-white/10 hover:border-lfcTeal/60 group">
+                    <div class="w-14 h-14 rounded-2xl bg-lfcTeal/20 text-lfcTeal flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Infrastruktur Jaringan</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Mempelajari konfigurasi router, switch, pengkabelan LAN/Fiber Optik, serta manajemen topologi jaringan komputer di jurusan TJKT.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-lfcTeal text-xs font-semibold">MikroTik</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-lfcTeal text-xs font-semibold">LAN / WAN</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-lfcTeal text-xs font-semibold">IP Addressing</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Bermain Bola -->
+                <div data-category="bola" class="skill-card glass-red rounded-3xl p-6 hover:-translate-y-2 transition-all duration-300 border border-lfcRed/40 hover:border-lfcGold group">
+                    <div class="w-14 h-14 rounded-2xl bg-lfcGold/20 text-lfcGold flex items-center justify-center text-2xl mb-5 group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Aksi di Lapangan Hijau</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Bermain bola adalah cara terbaik menjaga kebugaran, melatih visi bermain, kecepatan umpan, dan kekompakan tim bersama teman-teman di Bogor.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-black/40 text-lfcGold text-xs font-semibold">Teamwork</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-black/40 text-lfcGold text-xs font-semibold">Stamina</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-black/40 text-lfcGold text-xs font-semibold">Fair Play</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Liverpool FC & YNWA -->
+                <div data-category="bola" class="skill-card glass-panel rounded-3xl p-6 hover:-translate-y-2 transition-all duration-300 border border-white/10 hover:border-lfcRed group">
+                    <div class="w-14 h-14 rounded-2xl bg-lfcRed/20 text-lfcRed flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Mentalitas Juara The Reds</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Terinspirasi oleh Mohamed Salah dan sejarah emas Liverpool FC di Liga Champions: pantang menyerah hingga peluit akhir berbunyi.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-lfcRed text-xs font-semibold">YNWA</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-lfcGold text-xs font-semibold">Mo Salah #11</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-white text-xs font-semibold">Anfield</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FOOTER BERNUANSA YNWA                                              -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-white/10 bg-[#07090D] py-12 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                    <span class="w-3 h-3 rounded-full bg-lfcRed"></span>
+                    <span class="font-heading font-black text-lg text-white tracking-wide">
+                        MUHAMAD NASRUL FEBRIYANSAH
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Kelas 5 • Teknik Jaringan Komputer dan Telekomunikasi (TJKT) • Bogor, Jawa Barat
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end">
+                <p class="font-heading font-extrabold text-base sm:text-lg gold-text-gradient tracking-wider">
+                    "YOU'LL NEVER WALK ALONE"
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                    &copy; 2026 Muhamad Nasrul Febriyansah. Dibuat dengan semangat Anfield.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT INTERAKTIF (OVERLAY, 3D CARD TILT, PARTICLES, FILTER)          -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Kontrol Welcome Overlay ("You'll Never Walk Alone")
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+
+        function enterSite() {
+            welcomeOverlay.classList.add('hide-overlay');
+            document.body.style.overflow = 'auto';
+        }
+
+        function reopenWelcome() {
+            welcomeOverlay.classList.remove('hide-overlay');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fallback elegan jika gambar eksternal Mohamed Salah gagal dimuat
+        function handleSalahFallback() {
+            const img = document.getElementById('salah-ucl-img');
+            if (!img) return;
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            const fallbackSvg = document.createElement('div');
+            fallbackSvg.className = 'w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-lfcRed/60 to-lfcDark';
+            fallbackSvg.innerHTML = `
+                <i class="fa-solid fa-crown text-5xl text-lfcGold mb-3 animate-bounce"></i>
+                <p class="font-heading font-black text-2xl text-white tracking-wide">MO SALAH #11</p>
+                <p class="text-xs text-lfcGold font-semibold mt-1">UEFA CHAMPIONS LEAGUE WINNER</p>
+            `;
+            parent.prepend(fallbackSvg);
+        }
+
+        // 2. Efek 3D Tilt pada Kartu Pemain FC (Mouse & Touch)
+        const card = document.getElementById('fc-player-card');
+        if (card) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -12;
+                const rotateY = ((x - centerX) / centerX) * 12;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        }
+
+        // 3. Salin Biodata ke Clipboard (Kompatibel iFrame)
+        function copyProfileInfo() {
+            const textToCopy = `Profil Siswa:\nNama: Muhamad Nasrul Febriyansah\nKelas: 5\nJurusan: TJKT (Teknik Jaringan Komputer dan Telekomunikasi)\nAlamat: Bogor\nHobi: Bermain Bola\nMotto: You'll Never Walk Alone`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const feedback = document.getElementById('copy-feedback');
+                feedback.classList.remove('opacity-0');
+                setTimeout(() => {
+                    feedback.classList.add('opacity-0');
+                }, 2500);
+            } catch (err) {
+                console.error('Gagal menyalin teks', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 4. Filter Kategori TJKT & Sepak Bola
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.skill-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-lfcRed', 'text-white', 'shadow-lg');
+                btn.classList.add('glass-panel', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`tab-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('glass-panel', 'text-slate-300');
+                activeBtn.classList.add('bg-lfcRed', 'text-white', 'shadow-lg');
+            }
+
+            cards.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 5. Partikel Cahaya Merah & Emas di Hero Section
+        window.onload = function () {
+            const canvas = document.getElementById('anfield-particles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const colors = ['rgba(200, 16, 46, 0.6)', 'rgba(246, 235, 97, 0.5)', 'rgba(0, 178, 169, 0.4)'];
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.5 + 1,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: -Math.random() * 0.7 - 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
