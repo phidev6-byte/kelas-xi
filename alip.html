@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Alipia Maulana Ibrahim, guru pemrograman web: profil, keahlian, pengalaman, proyek, dan kontak.">
+  <title>Alipia Maulana Ibrahim | Guru Pemrograman Web</title>
+  <link rel="stylesheet" href="css/alip-style.css">
+  <script src="js/alip-js.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="header">
+    <div class="header__inner container">
+      <a class="header__brand" href="#beranda">Alipia Maulana Ibrahim</a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <ul class="nav__list" id="menu-utama">
+          <li><a class="nav__link" href="#tentang">Tentang</a></li>
+          <li><a class="nav__link" href="#keahlian">Keahlian</a></li>
+          <li><a class="nav__link" href="#pengalaman">Pengalaman</a></li>
+          <li><a class="nav__link" href="#proyek">Proyek</a></li>
+          <li><a class="nav__link" href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Beralih ke mode gelap">
+          <svg class="icon-button__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-button__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <button class="icon-button nav__toggle" type="button" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu navigasi">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten" tabindex="-1">
+    <section class="hero" id="beranda" aria-labelledby="judul-hero" tabindex="-1">
+      <div class="hero__inner container">
+        <!-- Avatar inisial; ganti dengan foto asli bila sudah tersedia -->
+        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Avatar inisial AMI">
+          <circle class="avatar__bg" cx="60" cy="60" r="60"/>
+          <text class="avatar__text" x="60" y="60" text-anchor="middle" dominant-baseline="central">AMI</text>
+        </svg>
+        <div class="hero__content">
+          <p class="hero__eyebrow">Halo, saya</p>
+          <h1 class="hero__title" id="judul-hero">Alipia Maulana Ibrahim</h1>
+          <p class="hero__role">Guru Pemrograman Web</p>
+          <p class="hero__tagline">Mengajar pemrograman web dengan ketelitian dan komunikasi yang jelas, dibawa dari pengalaman melayani pelanggan di kasir.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#proyek">Lihat Proyek</a>
+            <a class="btn btn--secondary" href="#kontak">Hubungi Saya</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang" aria-labelledby="judul-tentang" tabindex="-1">
+      <div class="container">
+        <h2 class="section__title" id="judul-tentang">Tentang Saya</h2>
+        <p class="about__text reveal">Saya Alipia Maulana Ibrahim, guru pemrograman web. Sebelum mengajar, saya bekerja sebagai kasir mini market. Di sana saya terbiasa teliti menangani transaksi, bertanggung jawab atas pekerjaan, berkomunikasi langsung dengan pelanggan, dan tetap fokus saat suasana sedang sibuk.</p>
+        <p class="about__text reveal">Kini kebiasaan itu saya bawa ke kelas: menjelaskan materi dengan jelas, memeriksa detail, dan menjaga tanggung jawab terhadap proses belajar siswa. <span class="placeholder">[ISI: cerita singkat alasan beralih ke dunia pemrograman web]</span></p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="keahlian" aria-labelledby="judul-keahlian" tabindex="-1">
+      <div class="container">
+        <h2 class="section__title" id="judul-keahlian">Keahlian</h2>
+        <p class="section__intro">Kemampuan yang saya gunakan dalam mengajar dan bekerja.</p>
+        <div class="skills__grid">
+          <article class="card reveal">
+            <h3 class="card__title">Mengajar</h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Menjelaskan konsep pemrograman web secara bertahap</li>
+              <li class="skill-list__item">Membimbing siswa saat praktik</li>
+              <li class="skill-list__item">Menyusun materi ajar</li>
+              <li class="skill-list__item"><span class="placeholder">[ISI: keahlian mengajar lainnya]</span></li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title">Web</h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Dasar pengembangan web: struktur halaman, tampilan, dan interaksi</li>
+              <li class="skill-list__item"><span class="placeholder">[ISI: bahasa pemrograman yang dikuasai]</span></li>
+              <li class="skill-list__item"><span class="placeholder">[ISI: framework atau tools yang dikuasai]</span></li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title">Soft skill</h3>
+            <ul class="skill-list">
+              <li class="skill-list__item">Ketelitian</li>
+              <li class="skill-list__item">Tanggung jawab</li>
+              <li class="skill-list__item">Komunikasi</li>
+              <li class="skill-list__item">Bekerja di bawah tekanan</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengalaman" aria-labelledby="judul-pengalaman" tabindex="-1">
+      <div class="container">
+        <h2 class="section__title" id="judul-pengalaman">Pengalaman</h2>
+        <p class="section__intro">Perjalanan karier dari kasir mini market menuju guru pemrograman web.</p>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <h3 class="timeline__role">Guru Pemrograman Web</h3>
+            <p class="timeline__meta">
+              <span class="placeholder">[ISI: nama sekolah tempat mengajar]</span> ·
+              <span class="placeholder">[ISI: periode mengajar, mis. tahun mulai – sekarang]</span>
+            </p>
+            <ul class="timeline__list">
+              <li class="timeline__bullet">Mengajarkan pemrograman web kepada <span class="placeholder">[ISI: jenjang atau kelas yang diajar]</span>.</li>
+              <li class="timeline__bullet"><span class="placeholder">[ISI: pencapaian atau tanggung jawab mengajar]</span></li>
+            </ul>
+          </li>
+          <li class="timeline__item reveal">
+            <h3 class="timeline__role">Kasir Mini Market</h3>
+            <p class="timeline__meta">
+              <span class="placeholder">[ISI: nama mini market]</span> ·
+              <span class="placeholder">[ISI: periode bekerja sebagai kasir]</span>
+            </p>
+            <ul class="timeline__list">
+              <li class="timeline__bullet">Melayani pelanggan secara langsung dengan komunikasi yang jelas.</li>
+              <li class="timeline__bullet">Mengoperasikan sistem kasir/POS dan menangani transaksi dengan teliti.</li>
+              <li class="timeline__bullet">Bertanggung jawab atas transaksi selama bertugas di kasir.</li>
+              <li class="timeline__bullet">Tetap fokus saat kondisi toko ramai.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="proyek" aria-labelledby="judul-proyek" tabindex="-1">
+      <div class="container">
+        <h2 class="section__title" id="judul-proyek">Proyek</h2>
+        <p class="section__intro">Proyek pilihan yang saya tampilkan di sini.</p>
+        <div class="projects__grid">
+          <article class="card reveal">
+            <h3 class="card__title"><span class="placeholder">[ISI: judul proyek 1]</span></h3>
+            <p class="card__text"><span class="placeholder">[ISI: deskripsi proyek 1]</span></p>
+            <p class="card__tech"><span class="card__label">Teknologi:</span> <span class="placeholder">[ISI: teknologi proyek 1]</span></p>
+            <a class="card__link" href="[ISI: URL proyek 1]" aria-label="Buka tautan proyek 1">Lihat proyek</a>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title"><span class="placeholder">[ISI: judul proyek 2]</span></h3>
+            <p class="card__text"><span class="placeholder">[ISI: deskripsi proyek 2]</span></p>
+            <p class="card__tech"><span class="card__label">Teknologi:</span> <span class="placeholder">[ISI: teknologi proyek 2]</span></p>
+            <a class="card__link" href="[ISI: URL proyek 2]" aria-label="Buka tautan proyek 2">Lihat proyek</a>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title"><span class="placeholder">[ISI: judul proyek 3]</span></h3>
+            <p class="card__text"><span class="placeholder">[ISI: deskripsi proyek 3]</span></p>
+            <p class="card__tech"><span class="card__label">Teknologi:</span> <span class="placeholder">[ISI: teknologi proyek 3]</span></p>
+            <a class="card__link" href="[ISI: URL proyek 3]" aria-label="Buka tautan proyek 3">Lihat proyek</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak" aria-labelledby="judul-kontak" tabindex="-1">
+      <div class="container">
+        <h2 class="section__title" id="judul-kontak">Kontak</h2>
+        <p class="section__intro">Punya pertanyaan atau ingin berdiskusi? Kirim pesan melalui form berikut.</p>
+        <div class="contact__grid">
+          <div class="reveal">
+            <h3 class="contact__subtitle">Kirim pesan</h3>
+            <form class="form" id="form-kontak" novalidate>
+              <div class="form__group">
+                <label class="form__label" for="nama">Nama</label>
+                <input class="form__control" type="text" id="nama" name="nama" autocomplete="name" aria-describedby="nama-error" required>
+                <p class="form__error" id="nama-error"></p>
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="email">Email</label>
+                <input class="form__control" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+                <p class="form__error" id="email-error"></p>
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="pesan">Pesan</label>
+                <textarea class="form__control" id="pesan" name="pesan" rows="5" aria-describedby="pesan-error" required></textarea>
+                <p class="form__error" id="pesan-error"></p>
+              </div>
+              <button class="btn btn--primary form__submit" type="submit">Kirim Pesan</button>
+              <p class="form__status" id="status-form" role="status"></p>
+            </form>
+          </div>
+          <div class="reveal">
+            <h3 class="contact__subtitle">Info kontak</h3>
+            <p class="contact__text">Email: <span class="placeholder">[ISI: email]</span></p>
+            <ul class="social__list">
+              <li><a class="social__link" href="[ISI: URL profil sosial 1]"><span class="placeholder">[ISI: nama platform sosial 1]</span></a></li>
+              <li><a class="social__link" href="[ISI: URL profil sosial 2]"><span class="placeholder">[ISI: nama platform sosial 2]</span></a></li>
+              <li><a class="social__link" href="[ISI: URL profil sosial 3]"><span class="placeholder">[ISI: nama platform sosial 3]</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="tahun-footer"></span> Alipia Maulana Ibrahim</p>
+    </div>
+  </footer>
+</body>
+</html>

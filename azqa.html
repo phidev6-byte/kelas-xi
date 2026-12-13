@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Azqa Faqihufiddin | Network Engineer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #060b14;
+      --bg-card: rgba(13, 22, 38, 0.85);
+      --border-color: rgba(0, 240, 255, 0.25);
+      --cyan: #00f0ff;
+      --emerald: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Network Topology Canvas Background */
+    #network-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Container & Sections */
+    section {
+      padding: 110px 8% 70px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: var(--cyan);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding-top: 100px;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-wrapper {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      margin-bottom: 22px;
+      min-height: 28px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 560px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #030712;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    /* Interactive CLI Terminal Card */
+    .terminal-card {
+      background: #0a101d;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .terminal-header {
+      background: #111a2e;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .win-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .win-dots span:nth-child(1) { background: #ef4444; }
+    .win-dots span:nth-child(2) { background: #f59e0b; }
+    .win-dots span:nth-child(3) { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 18px;
+      height: 290px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .terminal-line {
+      margin-bottom: 8px;
+    }
+
+    .prompt {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #cli-input {
+      background: transparent;
+      border: none;
+      color: var(--cyan);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      width: 100%;
+      outline: none;
+    }
+
+    /* Identity & Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 22px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .info-box:hover {
+      border-color: var(--cyan);
+      transform: translateY(-5px);
+    }
+
+    .info-box small {
+      color: var(--cyan);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .info-box h3 {
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 25px;
+      border-radius: 14px;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--emerald);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 10px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--cyan);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--cyan);
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Roadmap Timeline */
+    .roadmap {
+      border-left: 2px solid var(--cyan);
+      padding-left: 25px;
+      margin-left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .roadmap-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .roadmap-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .roadmap-item span {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+    }
+
+    /* Contact Form */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .contact-item i {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      background: rgba(6, 11, 20, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 2.1rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Network Topology Background -->
+  <canvas id="network-bg"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">azqa@<span>tjkt</span>:~$</div>
+    <ul class="nav-links">
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#skills">Keahlian</a></li>
+      <li><a href="#projects">Lab & Proyek</a></li>
+      <li><a href="#roadmap">Target Karir</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div>
+      <div class="badge-status">
+        <div class="dot"></div>
+        <span>11 TJKT — Ready to Connect & Configure</span>
+      </div>
+      <h1>Halo, Saya<br><span>Muhammad Azqa Faqihufiddin</span></h1>
+      <div class="typing-wrapper" id="typing-text"></div>
+      <p>
+        Siswa kelas <strong>11 Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong> yang berfokus pada infrastruktur jaringan, routing & switching, administrasi server, serta keamanan siber untuk mewujudkan cita-cita sebagai <strong>Network Engineer</strong> profesional.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-network-wired"></i> Lihat Lab Jaringan</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</a>
+      </div>
+    </div>
+
+    <!-- Interactive CLI Terminal -->
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <div class="win-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="terminal-title">azqa-router@mikrotik-lab: ~</div>
+        <div style="width: 30px;"></div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-line">RouterOS v7.15 (x86_64) — Azqa Network Lab</div>
+        <div class="terminal-line">Ketik <span style="color:var(--cyan)">help</span> untuk melihat daftar perintah interaktif.</div>
+        <div id="cli-output"></div>
+        <div class="cmd-input-row">
+          <span class="prompt">[azqa@NOC] ></span>
+          <input type="text" id="cli-input" placeholder="ketik 'help', 'whoami', 'ping', atau 'skills'..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Biodata & Highlight Section -->
+  <section id="about">
+    <h2 class="section-title"><i class="fa-solid fa-id-card-clip"></i> Identitas & Ringkasan</h2>
+    <p class="section-subtitle">Informasi dasar dan fokus bidang keahlian selama menempuh pendidikan di jurusan TJKT.</p>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <small>Nama Lengkap</small>
+        <h3>Muhammad Azqa Faqihufiddin</h3>
+      </div>
+      <div class="info-box">
+        <small>Kelas / Jurusan</small>
+        <h3>11 TJKT (Teknik Jaringan Komputer & Telekomunikasi)</h3>
+      </div>
+      <div class="info-box">
+        <small>Cita-Cita / Fokus Karir</small>
+        <h3>Network Engineer & Infrastructure Specialist</h3>
+      </div>
+      <div class="info-box">
+        <small>Minat Utama</small>
+        <h3>Routing, Switching, Linux Server & Fiber Optic</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills">
+    <h2 class="section-title"><i class="fa-solid fa-microchip"></i> Kompetensi Teknis TJKT</h2>
+    <p class="section-subtitle">Keterampilan praktis perangkat keras, perangkat lunak jaringan, dan sistem operasi server.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-header">
+          <span><i class="fa-solid fa-route" style="color:var(--cyan)"></i> Routing & Switching</span>
+          <span>85%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+        <div class="skill-tags">
+          <span class="tag">MikroTik RouterOS</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">VLAN & Trunking</span>
+          <span class="tag">Static & OSPF</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-header">
+          <span><i class="fa-solid fa-server" style="color:var(--emerald)"></i> System & Server Admin</span>
+          <span>80%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+        <div class="skill-tags">
+          <span class="tag">Debian / Ubuntu Server</span>
+          <span class="tag">DNS & DHCP Server</span>
+          <span class="tag">Web Server (Nginx/Apache)</span>
+          <span class="tag">SSH & Samba</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-header">
+          <span><i class="fa-solid fa-ethernet" style="color:var(--cyan)"></i> Infrastruktur & Fiber Optic</span>
+          <span>88%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+        <div class="skill-tags">
+          <span class="tag">Crimping UTP (T568A/B)</span>
+          <span class="tag">Splicing Fiber Optic</span>
+          <span class="tag">Subnetting IPv4/IPv6</span>
+          <span class="tag">Troubleshooting LAN/WLAN</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-header">
+          <span><i class="fa-solid fa-shield-halved" style="color:var(--emerald)"></i> Network Security & Web</span>
+          <span>75%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+        <div class="skill-tags">
+          <span class="tag">Firewall Filter & NAT</span>
+          <span class="tag">Hotspot & Bandwidth Limiter</span>
+          <span class="tag">HTML, CSS, JS</span>
+          <span class="tag">Wireshark Basic</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects / Praktikum Section -->
+  <section id="projects">
+    <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Proyek & Praktikum Lab</h2>
+    <p class="section-subtitle">Dokumentasi simulasi dan konfigurasi jaringan yang telah dikerjakan di kelas 11 TJKT.</p>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-icon"><i class="fa-solid fa-wifi"></i></div>
+          <h3>Manajemen Hotspot & Bandwidth MikroTik</h3>
+          <p>Konfigurasi gateway internet sekolah menggunakan MikroTik dengan sistem login Hotspot, pembagian limitasi kecepatan (Simple Queue), serta blokir situs berbahaya menggunakan Firewall.</p>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">MikroTik</span>
+          <span class="tag">Queue</span>
+          <span class="tag">Firewall NAT</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-icon"><i class="fa-solid fa-sitemap"></i></div>
+          <h3>Simulasi Topologi Multi-VLAN Enterprise</h3>
+          <p>Perancangan jaringan gedung bertingkat di Cisco Packet Tracer menggunakan Inter-VLAN Routing, DHCP Relay, serta keamanan port (Port Security) pada switch manageable.</p>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Cisco IOS</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">Subnetting</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-icon"><i class="fa-brands fa-linux"></i></div>
+          <h3>Deployment Linux Debian Web & DNS Server</h3>
+          <p>Instalasi dan konfigurasi server lokal berbasis Debian CLI untuk layanan domain lokal (BIND9), hosting halaman web internal, serta transfer file terenkripsi.</p>
+        </div>
+        <div class="skill-tags">
+          <span class="tag">Debian CLI</span>
+          <span class="tag">BIND9</span>
+          <span class="tag">Apache2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Roadmap Section -->
+  <section id="roadmap">
+    <h2 class="section-title"><i class="fa-solid fa-flag-checkered"></i> Roadmap Menuju Network Engineer</h2>
+    <p class="section-subtitle">Target pencapaian akademik dan sertifikasi profesional di bidang jaringan komputer.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <span>TAHAP 01 — KELAS 11 TJKT (SAAT INI)</span>
+        <h4>Penguasaan Fundamental & Persiapan PKL</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Memperdalam konfigurasi MikroTik, Linux Server, instalasi kabel UTP & Fiber Optic, serta membangun portofolio proyek lab.</p>
+      </div>
+      <div class="roadmap-item">
+        <span>TAHAP 02 — KELAS 12 & SERTIFIKASI</span>
+        <h4>Uji Kompetensi Keahlian (UKK) & MTCNA</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Menyelesaikan Praktik Kerja Lapangan (PKL) di perusahaan ISP/IT dan menargetkan sertifikasi internasional MikroTik Certified Network Associate (MTCNA).</p>
+      </div>
+      <div class="roadmap-item">
+        <span>TAHAP 03 — KARIR PROFESIONAL</span>
+        <h4>Junior Network Engineer & CCNA</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Berkarir sebagai Network Operations Center (NOC) / Network Engineer serta mengambil sertifikasi Cisco Certified Network Associate (CCNA).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title"><i class="fa-solid fa-satellite-dish"></i> Hubungi & Kolaborasi</h2>
+    <p class="section-subtitle">Terbuka untuk diskusi seputar teknologi jaringan, proyek sekolah, maupun kesempatan magang/PKL.</p>
+
+    <div class="contact-box">
+      <div>
+        <div class="contact-item">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <div>
+            <strong>Muhammad Azqa Faqihufiddin</strong>
+            <div style="color:var(--text-muted); font-size:0.85rem;">Siswa 11 TJKT — Future Network Engineer</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <strong>Email</strong>
+            <div style="color:var(--text-muted); font-size:0.85rem;">azqa.tjkt@example.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-github"></i>
+          <div>
+            <strong>GitHub / Lab Repository</strong>
+            <div style="color:var(--text-muted); font-size:0.85rem;">github.com/azqa-neteng</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <strong>Lokasi</strong>
+            <div style="color:var(--text-muted); font-size:0.85rem;">Jawa Barat, Indonesia</div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleContact(event)">
+        <input type="text" id="sender-name" placeholder="Nama Anda" required />
+        <input type="email" id="sender-email" placeholder="Email Anda" required />
+        <textarea rows="4" id="sender-msg" placeholder="Tulis pesan untuk Azqa..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+        </button>
+        <div id="form-feedback" style="margin-top:10px; font-size:0.85rem; color:var(--emerald);"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Muhammad Azqa Faqihufiddin | 11 TJKT — Aspiring Network Engineer.
+  </footer>
+
+  <script>
+    // 1. Typing Effect
+    const roles = [
+      "Aspiring Network Engineer 🌐",
+      "Siswa 11 TJKT 💻",
+      "MikroTik & Cisco Enthusiast 🔌",
+      "Linux Server Administrator 🐧"
+    ];
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function typeEffect() {
+      const current = roles[roleIdx];
+      typingEl.textContent = isDeleting
+        ? current.substring(0, charIdx--)
+        : current.substring(0, charIdx++);
+
+      let speed = isDeleting ? 45 : 85;
+      if (!isDeleting && charIdx === current.length + 1) {
+        speed = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 400;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 2. Interactive CLI Terminal
+    const cliInput = document.getElementById('cli-input');
+    const cliOutput = document.getElementById('cli-output');
+    const terminalBody = document.getElementById('terminal-body');
+
+    const commands = {
+      help: "Perintah tersedia: <span style='color:var(--cyan)'>whoami</span>, <span style='color:var(--cyan)'>skills</span>, <span style='color:var(--cyan)'>goal</span>, <span style='color:var(--cyan)'>ping</span>, <span style='color:var(--cyan)'>clear</span>",
+      whoami: "Nama: Muhammad Azqa Faqihufiddin | Kelas: 11 TJKT | Role: Calon Network Engineer",
+      skills: "MikroTik RouterOS, Cisco Packet Tracer, Debian/Ubuntu Server, VLAN, OSPF, Fiber Optic.",
+      goal: "Cita-cita: Menjadi Network Engineer handal & meraih sertifikasi MTCNA serta CCNA.",
+      ping: "PING 8.8.8.8 (8.8.8.8): 56 data bytes — 64 bytes from 8.8.8.8: icmp_seq=0 ttl=118 time=12.4 ms (Connected!)"
+    };
+
+    cliInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        const val = cliInput.value.trim().toLowerCase();
+        if (!val) return;
+
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        line.innerHTML = `<span class="prompt">[azqa@NOC] ></span> ${val}`;
+        cliOutput.appendChild(line);
+
+        if (val === 'clear') {
+          cliOutput.innerHTML = '';
+        } else {
+          const resp = document.createElement('div');
+          resp.className = 'terminal-line';
+          resp.style.color = '#94a3b8';
+          resp.innerHTML = commands[val] || `Command '${val}' tidak ditemukan. Ketik 'help'.`;
+          cliOutput.appendChild(resp);
+        }
+
+        cliInput.value = '';
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+      }
+    });
+
+    // 3. Contact Form Handler
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      document.getElementById('form-feedback').textContent = `Terima kasih ${name}! Pesan Anda telah tercatat di sistem Azqa.`;
+      e.target.reset();
+    }
+
+    // 4. Network Nodes Canvas Animation
+    const canvas = document.getElementById('network-bg');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7
+      });
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        let n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#00f0ff';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          let n2 = nodes[j];
+          let dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.strokeStyle = `rgba(0, 240, 255, ${1 - dist / 140})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNetwork);
+    }
+    animateNetwork();
+  </script>
+</body>
+</html>

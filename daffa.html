@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Daffa Fajril Adha - XI TJKT SMK Fadris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Latar Belakang Animasi Cyber Network -->
+  <canvas id="cyber-canvas"></canvas>
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="brand">
+        <span class="brand-bracket">[</span>DAFFA<span class="brand-dot">.</span>TJKT<span class="brand-bracket">]</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#about">Data Diri</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#projects">Praktikum</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Buka Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>STATUS: AKTIF // SISWA XI TJKT</span>
+          </div>
+          <p class="greeting">Halo, saya</p>
+          <h1 class="hero-title">Daffa Fajril Adha</h1>
+          <h2 class="hero-subtitle">
+            <span id="typing-text"></span><span class="cursor">|</span>
+          </h2>
+          <p class="hero-desc">
+            Pelajar jurusan <strong>Teknik Jaringan Komputer dan Telekomunikasi (XI TJKT)</strong> di 
+            <strong>SMK Fadris</strong>. Berfokus pada konfigurasi jaringan, administrasi server, 
+            keamanan siber dasar, dan pengembangan infrastruktur IT.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">Lihat Data Diri</a>
+            <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- Terminal Card -->
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">daffa@smk-fadris:~# whoami</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="cmd">$ cat profile.json</span></p>
+            <pre class="json-output">{
+  "nama": "<span class="val-str">Daffa Fajril Adha</span>",
+  "email": "<span class="val-str">daffa.fajril.adha@gmail.com</span>",
+  "kelas": "<span class="val-str">XI TJKT</span>",
+  "sekolah": "<span class="val-str">SMK Fadris</span>",
+  "fokus": [
+    "<span class="val-str">MikroTik Routing</span>",
+    "<span class="val-str">Linux Server</span>",
+    "<span class="val-str">Cyber Security</span>"
+  ]
+}</pre>
+            <p><span class="cmd">$ ping 8.8.8.8 -c 2</span></p>
+            <p class="ping-ok">64 bytes from 8.8.8.8: icmp_seq=1 ttl=118 time=12.4 ms [OK]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Diri Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 01. IDENTITAS</span>
+          <h2 class="section-title">Data Diri Siswa</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="cyber-card info-box">
+            <div class="info-label">NAMA LENGKAP</div>
+            <div class="info-value">Daffa Fajril Adha</div>
+          </div>
+          <div class="cyber-card info-box">
+            <div class="info-label">EMAIL AKTIF</div>
+            <div class="info-value mono">daffa.fajril.adha@gmail.com</div>
+          </div>
+          <div class="cyber-card info-box">
+            <div class="info-label">KELAS & JURUSAN</div>
+            <div class="info-value">XI TJKT (Teknik Jaringan Komputer & Telekomunikasi)</div>
+          </div>
+          <div class="cyber-card info-box">
+            <div class="info-label">ASAL SEKOLAH</div>
+            <div class="info-value">SMK Fadris</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 02. KOMPETENSI</span>
+          <h2 class="section-title">Keahlian Teknis TJKT</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="cyber-card skill-card">
+            <div class="skill-top">
+              <h3>MikroTik & Routing</h3>
+              <span class="skill-pct">85%</span>
+            </div>
+            <p>Konfigurasi NAT, Firewall, Hotspot, Bandwidth Management, dan VLAN.</p>
+            <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+          </div>
+
+          <div class="cyber-card skill-card">
+            <div class="skill-top">
+              <h3>Administrasi Server Linux</h3>
+              <span class="skill-pct">80%</span>
+            </div>
+            <p>Instalasi & manajemen Debian/Ubuntu Server, DNS, DHCP, Web Server, dan SSH.</p>
+            <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+          </div>
+
+          <div class="cyber-card skill-card">
+            <div class="skill-top">
+              <h3>Jaringan Fiber Optik & LAN</h3>
+              <span class="skill-pct">88%</span>
+            </div>
+            <p>Crimping kabel UTP, penyambungan kabel FO (Splicing), dan topologi jaringan.</p>
+            <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
+          </div>
+
+          <div class="cyber-card skill-card">
+            <div class="skill-top">
+              <h3>Dasar Keamanan Siber</h3>
+              <span class="skill-pct">75%</span>
+            </div>
+            <p>Hardening jaringan, konfigurasi Firewall filter, serta monitoring trafik paket.</p>
+            <div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Praktikum / Proyek Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 03. LAB & PRAKTIKUM</span>
+          <h2 class="section-title">Proyek Praktikum SMK Fadris</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="cyber-card project-card">
+            <span class="project-badge">MIKROTIK LAB</span>
+            <h3>Manajemen Hotspot & Voucher</h3>
+            <p>Membangun portal login hotspot berbasis MikroTik RouterOS dengan limitasi kecepatan per pengguna.</p>
+          </article>
+
+          <article class="cyber-card project-card">
+            <span class="project-badge">LINUX SERVER</span>
+            <h3>Web & DNS Server Lokal</h3>
+            <p>Konfigurasi BIND9 DNS dan Apache/Nginx pada Debian Server untuk layanan intranet sekolah.</p>
+          </article>
+
+          <article class="cyber-card project-card">
+            <span class="project-badge">SIMULASI CISCO</span>
+            <h3>Simulasi VLAN Multi-Gedung</h3>
+            <p>Perancangan segmentasi jaringan antar ruang kelas menggunakan Cisco Packet Tracer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="cyber-card contact-box">
+          <span class="section-tag">// 04. KONEKSI</span>
+          <h2>Terhubung Dengan Saya</h2>
+          <p>Ingin berdiskusi mengenai jaringan komputer, praktikum TJKT, atau kolaborasi proyek IT?</p>
+          <div class="contact-details">
+            <span><strong>Nama:</strong> Daffa Fajril Adha</span>
+            <span><strong>Email:</strong> daffa.fajril.adha@gmail.com</span>
+            <span><strong>Sekolah:</strong> XI TJKT - SMK Fadris</span>
+          </div>
+          <a href="mailto:daffa.fajril.adha@gmail.com" class="btn btn-primary">Kirim Email Sekarang</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> <strong>Daffa Fajril Adha</strong> — Kelas XI TJKT, SMK Fadris.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

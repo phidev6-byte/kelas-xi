@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arland Fakhri Rezky | V TJKT & Future Technopreneur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Efek Khusus (Glassmorphism, Scroll Reveal, Cursor) -->
+    <style>
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Background Grid Pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+        }
+
+        /* Animasi Kursor Mengetik */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-card shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo Brand -->
+                <a href="#home" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tech-600 to-tech-900 flex items-center justify-center text-white font-heading font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        A<span class="text-gold-400">.</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-lg tracking-tight block leading-none">Arland<span class="text-tech-600 dark:text-tech-500">Fakhri</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wider uppercase">V TJKT • Technopreneur</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#home" class="nav-link hover:text-tech-600 dark:hover:text-tech-400 transition-colors">Beranda</a>
+                    <a href="#about" class="nav-link hover:text-tech-600 dark:hover:text-tech-400 transition-colors">Tentang</a>
+                    <a href="#skills" class="nav-link hover:text-tech-600 dark:hover:text-tech-400 transition-colors">Keahlian</a>
+                    <a href="#projects" class="nav-link hover:text-tech-600 dark:hover:text-tech-400 transition-colors">Proyek & Bisnis</a>
+                    <a href="#roadmap" class="nav-link hover:text-tech-600 dark:hover:text-tech-400 transition-colors">Visi Wirausaha</a>
+                </nav>
+
+                <!-- Tombol Aksi (Dark Mode & Kontak) -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-gold-400 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        <i id="theme-icon" class="fas fa-moon text-base"></i>
+                    </button>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tech-600 to-tech-700 hover:from-tech-700 hover:to-tech-800 text-white font-medium text-sm shadow-md shadow-tech-500/20 hover:shadow-lg transition-all">
+                        Kolaborasi
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <button id="theme-toggle-mobile" aria-label="Ganti Tema Mobile" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-gold-400">
+                        <i id="theme-icon-mobile" class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Tentang Saya</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Keahlian</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Proyek & Ide Bisnis</a>
+            <a href="#roadmap" class="mobile-link block px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Visi & Roadmap</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-center bg-tech-600 text-white mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 bg-grid-pattern overflow-hidden">
+        <!-- Dekorasi Cahaya Latar Belakang -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-tech-500/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-gold-500/15 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-tech-100/80 dark:bg-tech-900/40 border border-tech-200 dark:border-tech-700/50 text-tech-700 dark:text-tech-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold-500 animate-ping"></span>
+                        <span>Siswa Jurusan V TJKT • Calon Wirausahawan Muda</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Halo, Saya <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-tech-600 via-tech-500 to-gold-500">
+                            Arland Fakhri Rezky
+                        </span>
+                    </h1>
+
+                    <div class="text-xl sm:text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 h-9">
+                        Saya seorang <span id="typing-text" class="text-tech-600 dark:text-gold-400 typing-cursor"></span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Memadukan keahlian infrastruktur <strong>Teknik Jaringan Komputer & Telekomunikasi (TJKT)</strong> dengan visi <strong>Kewirausahaan</strong> untuk membangun solusi teknologi yang mandiri, inovatif, dan berdampak bagi masyarakat.
+                    </p>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-tech-600 to-tech-700 hover:from-tech-700 hover:to-tech-800 text-white font-semibold shadow-lg shadow-tech-600/30 hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2">
+                            <span>Lihat Proyek & Bisnis</span>
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-white font-semibold border border-slate-300 dark:border-slate-700 hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane text-gold-500"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Statistik Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-heading text-2xl sm:text-3xl font-bold text-tech-600 dark:text-tech-400">V TJKT</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Fokus Kejuruan</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl sm:text-3xl font-bold text-gold-500">100%</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Mental Wirausaha</p>
+                        </div>
+                        <div>
+                            <p class="font-heading text-2xl sm:text-3xl font-bold text-tech-600 dark:text-tech-400">24/7</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Siap Berinovasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Kanan (Ilustrasi Network & Technopreneur) -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- Kartu Profil Utama -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-tech-500/20 relative z-10">
+                            <!-- Simulasi Terminal / Network Status Header -->
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                                <div class="flex space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
+                                    arland@tjkt-venture:~#
+                                </span>
+                            </div>
+
+                            <!-- Avatar / Visual SVG Jaringan & Bisnis -->
+                            <div class="relative mx-auto w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-gradient-to-tr from-tech-900 via-tech-700 to-gold-500 p-1 shadow-xl mb-6">
+                                <div class="w-full h-full bg-slate-900 rounded-xl flex flex-col items-center justify-center relative overflow-hidden">
+                                    <!-- SVG Ilustrasi Network Node -->
+                                    <svg class="w-28 h-28 text-tech-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                        <circle cx="50" cy="50" r="20" stroke="#fbbf24" stroke-width="2"/>
+                                        <circle cx="50" cy="15" r="5" fill="#3b82f6"/>
+                                        <circle cx="85" cy="50" r="5" fill="#fbbf24"/>
+                                        <circle cx="50" cy="85" r="5" fill="#3b82f6"/>
+                                        <circle cx="15" cy="50" r="5" fill="#fbbf24"/>
+                                        <path d="M50 20V30M50 70V80M20 50H30M70 50H80" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M43 52L48 57L58 45" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="text-xs font-mono text-emerald-400 mt-1">LINK: CONNECTED</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center space-y-1">
+                                <h3 class="font-heading font-bold text-xl">Arland Fakhri Rezky</h3>
+                                <p class="text-sm text-tech-600 dark:text-gold-400 font-medium">Network Engineer & Future CEO</p>
+                            </div>
+
+                            <!-- Badge Keahlian Mini -->
+                            <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 flex items-center space-x-2">
+                                    <i class="fas fa-network-wired text-tech-600 dark:text-tech-400 text-base"></i>
+                                    <span class="font-medium">MikroTik & Cisco</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 flex items-center space-x-2">
+                                    <i class="fas fa-rocket text-gold-500 text-base"></i>
+                                    <span class="font-medium">IT Startup Vision</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="hidden sm:flex items-center space-x-3 glass-card px-4 py-3 rounded-2xl shadow-lg absolute -left-8 top-12 z-20 border border-gold-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-500 flex items-center justify-center">
+                                <i class="fas fa-lightbulb text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Mindset</p>
+                                <p class="text-sm font-bold">Entrepreneurship</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="hidden sm:flex items-center space-x-3 glass-card px-4 py-3 rounded-2xl shadow-lg absolute -right-6 bottom-16 z-20 border border-tech-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-tech-500/20 text-tech-500 flex items-center justify-center">
+                                <i class="fas fa-server text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Kompetensi</p>
+                                <p class="text-sm font-bold">V TJKT Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TENTANG SAYA (ABOUT ME) ================= -->
+    <section id="about" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-tech-600 dark:text-gold-400">Tentang Saya</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+                    Menjembatani Infrastruktur Jaringan & Peluang Bisnis Digital
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-tech-600 to-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Kartu Highlight Nilai -->
+                <div class="lg:col-span-5 reveal space-y-4">
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-tech-600 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 rounded-xl bg-tech-100 dark:bg-tech-900/50 text-tech-600 dark:text-tech-400">
+                                <i class="fas fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg">Latar Belakang V TJKT</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Mendalami arsitektur jaringan komputer, konfigurasi router/switch, administrasi server, dan sistem telekomunikasi modern.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-gold-500 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400">
+                                <i class="fas fa-briefcase text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg">Cita-Cita Wirausaha (Technopreneur)</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Tidak hanya mencari kerja, tetapi menciptakan lapangan kerja dengan mendirikan bisnis penyedia layanan IT, jaringan, dan solusi digital mandiri.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-emerald-500 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg">Solutif & Berorientasi Klien</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                    Menerjemahkan masalah teknis yang rumit menjadi layanan yang praktis, terjangkau, dan bernilai jual tinggi bagi UMKM maupun instansi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narasi Lengkap -->
+                <div class="lg:col-span-7 reveal glass-card p-8 sm:p-10 rounded-3xl shadow-xl space-y-6">
+                    <h3 class="font-heading text-2xl sm:text-3xl font-bold leading-snug">
+                        Halo! Saya <span class="text-tech-600 dark:text-tech-400">Arland Fakhri Rezky</span>, Pelajar V TJKT dengan Visi Membangun Ekosistem Bisnis IT.
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Sejak menempuh pendidikan di jurusan <strong>Teknik Jaringan Komputer dan Telekomunikasi (V TJKT)</strong>, saya menyadari bahwa konektivitas internet dan infrastruktur digital adalah tulang punggung dari setiap bisnis modern saat ini.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Namun bagi saya, menguasai aspek teknis saja tidak cukup. Dengan cita-cita besar menjadi seorang <strong>Wirausahawan (Entrepreneur)</strong>, saya terus melatih diri dalam manajemen bisnis, komunikasi klien, dan pemecahan masalah kreatif. Tujuan saya adalah mengubah keterampilan konfigurasi jaringan, perakitan perangkat keras, dan pengembangan web menjadi unit usaha mandiri yang profesional.
+                    </p>
+
+                    <!-- Biodata Ringkas Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-sm">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-user text-tech-600 w-5"></i>
+                            <span><strong>Nama:</strong> Arland Fakhri Rezky</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-laptop-code text-tech-600 w-5"></i>
+                            <span><strong>Jurusan:</strong> V TJKT</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-bullseye text-gold-500 w-5"></i>
+                            <span><strong>Cita-cita:</strong> Wirausaha / Technopreneur</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-gold-500 w-5"></i>
+                            <span><strong>Lokasi:</strong> Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KEAHLIAN (SKILLS) ================= -->
+    <section id="skills" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-slate-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-tech-600 dark:text-gold-400">Kompetensi & Skillset</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+                    Kombinasi Keahlian Teknis & Jiwa Bisnis
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">
+                    Dua pilar utama yang saya kembangkan secara seimbang untuk menjadi seorang technopreneur yang tangguh.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- KATEGORI 1: KEAHLIAN TEKNIS (V TJKT) -->
+                <div class="reveal glass-card p-8 rounded-3xl shadow-lg border-t-4 border-t-tech-600">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-tech-600 text-white flex items-center justify-center text-xl shadow-md">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold">Keahlian Teknis (V TJKT)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Infrastruktur Jaringan, Server & Web</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6" id="tech-skills-container">
+                        <!-- Skill Item 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span>Konfigurasi Jaringan (MikroTik & Cisco)</span>
+                                <span class="text-tech-600 dark:text-tech-400">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-tech-600 to-tech-400 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="90%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Item 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span>Troubleshooting Hardware & Software</span>
+                                <span class="text-tech-600 dark:text-tech-400">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-tech-600 to-tech-400 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="92%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Item 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span>Administrasi Server (Linux & Windows Server)</span>
+                                <span class="text-tech-600 dark:text-tech-400">82%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-tech-600 to-tech-400 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="82%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Item 4 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span>Keamanan Jaringan & Firewall Dasar</span>
+                                <span class="text-tech-600 dark:text-tech-400">80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-tech-600 to-tech-400 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Item 5 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span>Pemrograman Web (HTML, CSS, JavaScript)</span>
+                                <span class="text-tech-600 dark:text-tech-400">85%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-tech-600 to-tech-400 rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI 2: KEAHLIAN KEWIRAUSAHAAN (ENTREPRENEURSHIP) -->
+                <div class="reveal glass-card p-8 rounded-3xl shadow-lg border-t-4 border-t-gold-500">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500 to-amber-600 text-white flex items-center justify-center text-xl shadow-md">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold">Keahlian Kewirausahaan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Bisnis, Pemasaran & Kepemimpinan</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Kartu Skill Bisnis 1 -->
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-gold-500 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-chess-knight text-lg"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-base mb-1">Perencanaan Bisnis</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Menyusun Business Model Canvas (BMC), analisis pasar, dan perhitungan modal layanan IT.
+                            </p>
+                        </div>
+
+                        <!-- Kartu Skill Bisnis 2 -->
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-gold-500 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-bullhorn text-lg"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-base mb-1">Digital Marketing</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Strategi branding jasa di media sosial, optimasi konten promosi, dan akuisisi pelanggan lokal.
+                            </p>
+                        </div>
+
+                        <!-- Kartu Skill Bisnis 3 -->
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-gold-500 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-comments-dollar text-lg"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-base mb-1">Negosiasi & Komunikasi</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Presentasi proposal solusi teknis kepada klien dengan bahasa yang mudah dipahami dan persuasif.
+                            </p>
+                        </div>
+
+                        <!-- Kartu Skill Bisnis 4 -->
+                        <div class="p-5 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-gold-500 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-puzzle-piece text-lg"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-base mb-1">Problem Solving & Inovasi</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Mengubah kendala koneksi dan operasional bisnis menjadi peluang layanan berbasis langganan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROYEK & IDE BISNIS (PORTFOLIO / VENTURES) ================= -->
+    <section id="projects" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-3xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-widest text-tech-600 dark:text-gold-400">Portofolio & Konsep Usaha</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+                    Proyek Teknis & Rintisan Bisnis IT
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">
+                    Implementasi nyata ilmu V TJKT yang dirancang memiliki nilai komersial dan keberlanjutan bisnis. Klik kartu untuk melihat detail analisis teknis & bisnisnya.
+                </p>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="reveal flex flex-wrap justify-center gap-3 mb-12">
+                <button class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-tech-600 text-white shadow-md transition-all" data-filter="all">
+                    Semua Proyek
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card hover:bg-tech-50 dark:hover:bg-slate-800 transition-all" data-filter="network">
+                    Jaringan & Infrastruktur
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card hover:bg-tech-50 dark:hover:bg-slate-800 transition-all" data-filter="hardware">
+                    Hardware & Servis
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card hover:bg-tech-50 dark:hover:bg-slate-800 transition-all" data-filter="digital">
+                    Solusi Digital UMKM
+                </button>
+            </div>
+
+            <!-- Grid Kartu Proyek -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- Proyek 1 -->
+                <div class="project-card reveal glass-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group cursor-pointer" data-category="network" onclick="openProjectModal(0)">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-tech-800 via-tech-600 to-cyan-500 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-wifi text-white/10 text-8xl absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform"></i>
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">
+                                    Konsep Bisnis ISP Mikro
+                                </span>
+                                <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white">
+                                    <i class="fas fa-expand-alt text-xs"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white z-10">
+                                ArlandNet: Solusi RT/RW Net & Hotspot Voucher
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                Perancangan infrastruktur jaringan distribusi internet berbasis MikroTik RouterOS dengan sistem billing voucher otomatis untuk area perumahan dan warung kopi.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">MikroTik</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">Manajemen Bandwidth</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/40 text-gold-700 dark:text-gold-400 font-medium">Recurring Revenue</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-200/60 dark:border-slate-800 flex justify-between items-center text-sm font-semibold text-tech-600 dark:text-gold-400">
+                        <span>Lihat Detail Proyek & Bisnis</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="project-card reveal glass-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group cursor-pointer" data-category="hardware" onclick="openProjectModal(1)">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-tech-900 to-gold-600 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-microchip text-white/10 text-8xl absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform"></i>
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-3 py-1 rounded-full bg-gold-500/30 backdrop-blur-md text-gold-200 text-xs font-semibold">
+                                    Layanan Jasa Mandiri
+                                </span>
+                                <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white">
+                                    <i class="fas fa-expand-alt text-xs"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white z-10">
+                                Custom PC Build & IT Maintenance Care
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                Jasa konsultasi perakitan PC sesuai anggaran (kantor, sekolah, kreator) disertai paket kontrak perawatan berkala untuk mencegah downtime perangkat.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">Hardware Assembly</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">Troubleshooting</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/40 text-gold-700 dark:text-gold-400 font-medium">B2B & B2C</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-200/60 dark:border-slate-800 flex justify-between items-center text-sm font-semibold text-tech-600 dark:text-gold-400">
+                        <span>Lihat Detail Proyek & Bisnis</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="project-card reveal glass-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group cursor-pointer" data-category="digital" onclick="openProjectModal(2)">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-indigo-900 via-tech-700 to-emerald-600 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <i class="fas fa-store text-white/10 text-8xl absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform"></i>
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">
+                                    Agensi Web Pemula
+                                </span>
+                                <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white">
+                                    <i class="fas fa-expand-alt text-xs"></i>
+                                </span>
+                            </div>
+                            <h3 class="font-heading text-xl font-bold text-white z-10">
+                                Digitalisasi UMKM: Landing Page & Katalog Web
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                Membantu pelaku usaha lokal Go-Digital melalui pembuatan website profil usaha yang cepat, responsif, dan terintegrasi langsung dengan pemesanan WhatsApp.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">HTML/CSS/JS</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 font-medium">Web Hosting</span>
+                                <span class="text-xs px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/40 text-gold-700 dark:text-gold-400 font-medium">UMKM Empowerment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-t border-slate-200/60 dark:border-slate-800 flex justify-between items-center text-sm font-semibold text-tech-600 dark:text-gold-400">
+                        <span>Lihat Detail Proyek & Bisnis</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= VISI & ROADMAP WIRAUSAHA ================= -->
+    <section id="roadmap" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-slate-900/50 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Visi & Cita-Cita</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+                    Roadmap Perjalanan Technopreneur
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">
+                    Langkah strategis saya dari bangku V TJKT menuju pendiri perusahaan solusi teknologi mandiri.
+                </p>
+            </div>
+
+            <!-- Timeline Interaktif -->
+            <div class="relative border-l-2 border-tech-500/40 dark:border-tech-500/30 ml-4 md:ml-1/2 space-y-12">
+                
+                <!-- Fase 1 -->
+                <div class="reveal relative pl-8 md:pl-12">
+                    <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-tech-600 ring-4 ring-tech-100 dark:ring-slate-900"></div>
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl shadow-md hover:border-tech-500 transition-colors">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-tech-100 dark:bg-tech-900/60 text-tech-700 dark:text-tech-300 text-xs font-bold mb-2">
+                            FASE 1 • SAAT INI (V TJKT)
+                        </span>
+                        <h3 class="font-heading text-xl font-bold mb-2">Penguasaan Fondasi Teknis & Portofolio Awal</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Memaksimalkan pembelajaran di jurusan V TJKT (konfigurasi jaringan, server, dan fiber optik), meraih sertifikasi kompetensi, serta mulai menerima proyek freelance instalasi jaringan skala kecil dan servis komputer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="reveal relative pl-8 md:pl-12">
+                    <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-gold-500 ring-4 ring-amber-100 dark:ring-slate-900"></div>
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl shadow-md hover:border-gold-500 transition-colors">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-gold-700 dark:text-gold-400 text-xs font-bold mb-2">
+                            FASE 2 • MERINTIS USAHA MANDIRI
+                        </span>
+                        <h3 class="font-heading text-xl font-bold mb-2">Membangun Agensi IT & Layanan Infrastruktur Lokal</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Membentuk tim kecil untuk melayani kebutuhan jaringan perkantoran, sekolah, dan UMKM (instalasi CCTV, Wi-Fi manajemen, serta pembuatan website) dengan standar pelayanan profesional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="reveal relative pl-8 md:pl-12">
+                    <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-slate-900"></div>
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl shadow-md hover:border-emerald-500 transition-colors">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-2">
+                            FASE 3 • VISI JANGKA PANJANG
+                        </span>
+                        <h3 class="font-heading text-xl font-bold mb-2">Perusahaan Teknologi & Inkubasi Talenta Muda</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Mengembangkan perusahaan penyedia solusi Cloud, Internet Service Provider (ISP) lokal, dan konsultan transformasi digital yang membuka lapangan kerja bagi lulusan SMK/TJKT berbakat.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KONTAK (CONTACT) ================= -->
+    <section id="contact" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl border border-tech-500/20 relative overflow-hidden">
+                <!-- Dekorasi Sudut -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Info Kontak Kiri -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-sm font-bold uppercase tracking-widest text-tech-600 dark:text-gold-400">Mari Terhubung</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold leading-tight">
+                            Punya Ide Bisnis atau Butuh Solusi Jaringan?
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Saya selalu terbuka untuk diskusi seputar teknologi jaringan (TJKT), kolaborasi proyek web, maupun peluang kemitraan wirausaha. Jangan ragu untuk mengirim pesan!
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-tech-100 dark:bg-tech-900/50 text-tech-600 dark:text-tech-400 flex items-center justify-center text-lg">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Email Profesional</p>
+                                    <p class="font-semibold text-sm sm:text-base">arland.fakhri@technopreneur.id</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-gold-600 dark:text-gold-400 flex items-center justify-center text-lg">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Jurusan & Fokus</p>
+                                    <p class="font-semibold text-sm sm:text-base">V TJKT — Network & Entrepreneurship</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tautan Sosial Media -->
+                        <div class="pt-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Ikuti Perjalanan Saya</p>
+                            <div class="flex space-x-3">
+                                <a href="#contact" onclick="showToast('Tautan LinkedIn Arland Fakhri Rezky siap dihubungkan!')" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-tech-600 hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fab fa-linkedin-in text-lg"></i>
+                                </a>
+                                <a href="#contact" onclick="showToast('Tautan Instagram @arlandfakhri siap dihubungkan!')" aria-label="Instagram" class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-pink-600 hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fab fa-instagram text-lg"></i>
+                                </a>
+                                <a href="#contact" onclick="showToast('Tautan GitHub Arland Fakhri siap dihubungkan!')" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-900 hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fab fa-github text-lg"></i>
+                                </a>
+                                <a href="#contact" onclick="showToast('Tautan WhatsApp Bisnis siap dihubungkan!')" aria-label="WhatsApp" class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Kontak Kanan -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-5 bg-white/60 dark:bg-slate-900/60 p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-semibold mb-2">Nama Lengkap *</label>
+                                    <input type="text" id="name" name="name" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm transition-all">
+                                    <p id="error-name" class="text-xs text-red-500 mt-1 hidden">Nama wajib diisi minimal 3 karakter.</p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold mb-2">Alamat Email *</label>
+                                    <input type="email" id="email" name="email" placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm transition-all">
+                                    <p id="error-email" class="text-xs text-red-500 mt-1 hidden">Masukkan alamat email yang valid.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-semibold mb-2">Topik Diskusi</label>
+                                <select id="subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm transition-all">
+                                    <option value="Kolaborasi Bisnis / Wirausaha">Kolaborasi Bisnis / Wirausaha</option>
+                                    <option value="Layanan Jaringan & Infrastruktur (TJKT)">Layanan Jaringan & Infrastruktur (TJKT)</option>
+                                    <option value="Pembuatan Website / Servis IT">Pembuatan Website / Servis IT</option>
+                                    <option value="Diskusi & Networking">Diskusi & Networking</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-semibold mb-2">Pesan Anda *</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Ceritakan kebutuhan proyek atau ide kolaborasi Anda..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-tech-500 text-sm transition-all"></textarea>
+                                <p id="error-message" class="text-xs text-red-500 mt-1 hidden">Pesan wajib diisi minimal 10 karakter.</p>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-tech-600 to-tech-700 hover:from-tech-700 hover:to-tech-800 text-white font-semibold shadow-lg shadow-tech-600/25 hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                                <span>Kirim Pesan Sekarang</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="font-medium">
+                &copy; 2026 <span class="text-slate-800 dark:text-slate-200 font-bold">Arland Fakhri Rezky</span>. Jurusan V TJKT.
+            </p>
+            <p class="text-xs">
+                Dibangun dengan semangat <span class="text-tech-600 dark:text-gold-400 font-semibold">Teknologi & Kewirausahaan</span>.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL DETAIL PROYEK ================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative transform transition-all max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-red-100 hover:text-red-600 flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-tech-100 dark:bg-tech-900/50 text-tech-700 dark:text-tech-300 text-xs font-bold mb-3">
+                Kategori
+            </span>
+            <h3 id="modal-title" class="font-heading text-2xl sm:text-3xl font-extrabold mb-4">
+                Judul Proyek
+            </h3>
+            <p id="modal-desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                Deskripsi lengkap proyek.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <h4 class="font-heading font-bold text-sm text-tech-600 dark:text-tech-400 mb-2 flex items-center gap-2">
+                        <i class="fas fa-cogs"></i> Implementasi Teknis (TJKT)
+                    </h4>
+                    <ul id="modal-tech-list" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/40">
+                    <h4 class="font-heading font-bold text-sm text-gold-600 dark:text-gold-400 mb-2 flex items-center gap-2">
+                        <i class="fas fa-coins"></i> Potensi & Model Bisnis
+                    </h4>
+                    <ul id="modal-biz-list" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                    Tutup
+                </button>
+                <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-semibold text-sm transition-colors">
+                    Diskusikan Proyek Ini
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION (PENGGANTI ALERT) ================= -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 border border-slate-700 dark:border-slate-200">
+            <i class="fas fa-check-circle text-emerald-400 dark:text-emerald-600 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Pesan terkirim!</span>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // 1. DATA PROYEK & ANALISIS BISNIS (Untuk Modal Detail)
+        const projectsData = [
+            {
+                badge: "Infrastruktur Jaringan & ISP Mikro",
+                title: "ArlandNet: Solusi RT/RW Net & Hotspot Voucher",
+                desc: "Proyek ini merancang sistem distribusi internet nirkabel untuk lingkungan perumahan padat dan area komersial (kafe/warkop). Menggunakan manajemen bandwidth yang adil agar setiap pengguna mendapatkan koneksi stabil tanpa saling mengganggu.",
+                tech: [
+                    "Konfigurasi MikroTik RouterOS (Hotspot, PPPoE, & Load Balancing)",
+                    "Manajemen Bandwidth menggunakan Simple Queue & Queue Tree",
+                    "Keamanan jaringan dengan isolasi klien & Firewall Filter",
+                    "Integrasi sistem billing voucher otomatis"
+                ],
+                biz: [
+                    "Model pendapatan berulang (Recurring Revenue) bulanan & harian",
+                    "Target pasar: Warga perumahan, kos-kosan, dan UMKM kafe",
+                    "Skalabilitas tinggi dengan penambahan Access Point bertahap",
+                    "Layanan dukungan teknis cepat (Fast Response Local Support)"
+                ]
+            },
+            {
+                badge: "Hardware & Layanan IT B2B/B2C",
+                title: "Custom PC Build & IT Maintenance Care",
+                desc: "Layanan konsultasi spesifikasi dan perakitan komputer yang disesuaikan tepat dengan anggaran dan kebutuhan klien (administrasi kantor, laboratorium sekolah, hingga desain grafis), dilengkapi paket perawatan berkala.",
+                tech: [
+                    "Analisis kompatibilitas komponen & manajemen kabel (Cable Management)",
+                    "Instalasi sistem operasi, optimasi performa, dan backup data",
+                    "Diagnostik kerusakan hardware & pembersihan termal berkala",
+                    "Setup jaringan lokal (LAN) & printer sharing perkantoran"
+                ],
+                biz: [
+                    "Margin keuntungan dari jasa perakitan & pengadaan komponen",
+                    "Kontrak maintenance bulanan untuk kantor kecil dan sekolah",
+                    "Membangun kepercayaan pelanggan melalui garansi layanan",
+                    "Potensi ekspansi ke penyewaan perangkat komputer acara"
+                ]
+            },
+            {
+                badge: "Solusi Digital & Web UMKM",
+                title: "Digitalisasi UMKM: Landing Page & Katalog Web",
+                desc: "Membantu pelaku usaha lokal meningkatkan kredibilitas dan jangkauan pasar secara online melalui website profil usaha yang ringan, ramah seluler, dan langsung terhubung ke WhatsApp untuk konversi penjualan.",
+                tech: [
+                    "Pengembangan front-end modern (HTML5, Tailwind CSS, JavaScript)",
+                    "Desain responsif (Mobile-First) & optimasi kecepatan muat halaman",
+                    "Konfigurasi domain, hosting, dan sertifikat keamanan SSL",
+                    "Integrasi tombol pemesanan langsung ke WhatsApp & Google Maps"
+                ],
+                biz: [
+                    "Paket harga terjangkau khusus pelaku UMKM lokal",
+                    "Biaya perpanjangan tahunan (Domain & Hosting) sebagai pasif income",
+                    "Upselling ke jasa pengelolaan media sosial & Google Business",
+                    "Portofolio nyata yang memperkuat personal branding"
+                ]
+            }
+        ];
+
+        // 2. TYPING EFFECT DI HERO SECTION
+        const roles = [
+            "Siswa V TJKT",
+            "Calon Wirausahawan",
+            "Network Enthusiast",
+            "Future Technopreneur"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing-text");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Jeda saat teks selesai diketik
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        // 3. DARK / LIGHT MODE TOGGLE
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById("theme-toggle");
+        const themeToggleMobileBtn = document.getElementById("theme-toggle-mobile");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeIconMobile = document.getElementById("theme-icon-mobile");
+
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                themeIcon.className = "fas fa-sun text-base";
+                themeIconMobile.className = "fas fa-sun";
+            } else {
+                themeIcon.className = "fas fa-moon text-base";
+                themeIconMobile.className = "fas fa-moon";
+            }
+        }
+
+        // Cek preferensi tersimpan atau sistem
+        if (localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            htmlEl.classList.add("dark");
+            updateThemeIcons(true);
+        }
+
+        function toggleTheme() {
+            const isDark = htmlEl.classList.toggle("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            updateThemeIcons(isDark);
+        }
+
+        themeToggleBtn.addEventListener("click", toggleTheme);
+        themeToggleMobileBtn.addEventListener("click", toggleTheme);
+
+        // 4. MOBILE MENU TOGGLE
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileLinks = document.querySelectorAll(".mobile-link");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // 5. SCROLL REVEAL & ANIMASI PROGRESS BAR SKILL
+        const revealElements = document.querySelectorAll(".reveal");
+        const skillBars = document.querySelectorAll(".skill-bar");
+        let skillsAnimated = false;
+
+        function handleScroll() {
+            const windowHeight = window.innerHeight;
+            
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add("active");
+                }
+            });
+
+            // Trigger animasi skill bar saat terlihat
+            const skillsSection = document.getElementById("skills");
+            if (skillsSection && !skillsAnimated) {
+                const sectionTop = skillsSection.getBoundingClientRect().top;
+                if (sectionTop < windowHeight - 100) {
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.getAttribute("data-width");
+                    });
+                    skillsAnimated = true;
+                }
+            }
+        }
+
+        window.addEventListener("scroll", handleScroll);
+
+        // 6. FILTER KATEGORI PROYEK
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                // Reset gaya tombol aktif
+                filterBtns.forEach(b => {
+                    b.classList.remove("bg-tech-600", "text-white", "shadow-md");
+                    b.classList.add("glass-card");
+                });
+                btn.classList.add("bg-tech-600", "text-white", "shadow-md");
+                btn.classList.remove("glass-card");
+
+                const filterValue = btn.getAttribute("data-filter");
+
+                projectCards.forEach(card => {
+                    if (filterValue === "all" || card.getAttribute("data-category") === filterValue) {
+                        card.style.display = "flex";
+                        setTimeout(() => card.classList.add("active"), 50);
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // 7. MODAL DETAIL PROYEK
+        const modal = document.getElementById("project-modal");
+        
+        function openProjectModal(index) {
+            const data = projectsData[index];
+            document.getElementById("modal-badge").textContent = data.badge;
+            document.getElementById("modal-title").textContent = data.title;
+            document.getElementById("modal-desc").textContent = data.desc;
+
+            const techList = document.getElementById("modal-tech-list");
+            techList.innerHTML = data.tech.map(item => `<li>${item}</li>`).join("");
+
+            const bizList = document.getElementById("modal-biz-list");
+            bizList.innerHTML = data.biz.map(item => `<li>${item}</li>`).join("");
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeProjectModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "auto";
+        }
+
+        // Tutup modal jika klik di luar area konten
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                closeProjectModal();
+            }
+        });
+
+        // 8. VALIDASI FORM KONTAK & NOTIFIKASI TOAST
+        const contactForm = document.getElementById("contact-form");
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toast-message");
+            toastMessage.textContent = message;
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 4000);
+        }
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const messageInput = document.getElementById("message");
+            
+            const errorName = document.getElementById("error-name");
+            const errorEmail = document.getElementById("error-email");
+            const errorMessage = document.getElementById("error-message");
+
+            let isValid = true;
+
+            // Validasi Nama
+            if (nameInput.value.trim().length < 3) {
+                errorName.classList.remove("hidden");
+                isValid = false;
+            } else {
+                errorName.classList.add("hidden");
+            }
+
+            // Validasi Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                errorEmail.classList.remove("hidden");
+                isValid = false;
+            } else {
+                errorEmail.classList.add("hidden");
+            }
+
+            // Validasi Pesan
+            if (messageInput.value.trim().length < 10) {
+                errorMessage.classList.remove("hidden");
+                isValid = false;
+            } else {
+                errorMessage.classList.add("hidden");
+            }
+
+            if (isValid) {
+                showToast(`Terima kasih ${nameInput.value.trim()}! Pesan Anda untuk Arland telah terkirim.`);
+                contactForm.reset();
+            }
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            typeEffect();
+            handleScroll();
+        });
+    </script>
+</body>
+</html>
